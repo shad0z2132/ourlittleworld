@@ -1919,20 +1919,34 @@
   .winter .reader[data-desktop-turn] .chapter { view-transition-name: none; }
   .reader[data-desktop-turn] .verso { view-transition-name: page-photo; }
   .reader[data-desktop-turn] .recto { view-transition-name: page-story; }
-  :root:has([data-desktop-turn]) { --page-shift: 18px; }
-  :root:has([data-desktop-turn="back"]) { --page-shift: -18px; }
+  :root:has([data-desktop-turn]) {
+    --turn-start: inset(0 100% 0 0);
+    --turn-end: inset(0 0 0 100%);
+    --turn-duration: 820ms;
+    --turn-easing: cubic-bezier(.42, 0, .28, 1);
+  }
+  :root:has([data-desktop-turn="back"]) {
+    --turn-start: inset(0 0 0 100%);
+    --turn-end: inset(0 100% 0 0);
+  }
+  ::view-transition-group(page-photo), ::view-transition-group(page-story) {
+    animation-duration: var(--turn-duration);
+    animation-timing-function: var(--turn-easing);
+  }
   ::view-transition-old(page-photo), ::view-transition-old(page-story) {
-    animation: desktop-page-out 240ms ease-out both;
+    animation: desktop-page-out var(--turn-duration) var(--turn-easing) both;
     mix-blend-mode: normal;
   }
   ::view-transition-new(page-photo), ::view-transition-new(page-story) {
-    animation: desktop-page-in 340ms cubic-bezier(.2,.72,.24,1) both;
+    animation: desktop-page-in var(--turn-duration) var(--turn-easing) both;
     mix-blend-mode: normal;
   }
   @keyframes desktop-page-out {
-    to { opacity: 0; transform: translateX(calc(-1 * var(--page-shift))); }
+    from { clip-path: inset(0); }
+    to { clip-path: var(--turn-end); }
   }
   @keyframes desktop-page-in {
-    from { opacity: 0; transform: translateX(var(--page-shift)); }
+    from { clip-path: var(--turn-start); }
+    to { clip-path: inset(0); }
   }
 }
