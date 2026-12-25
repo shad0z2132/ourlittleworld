@@ -1,0 +1,9 @@
+# Editing the album
+
+Open /admin in the same session. Edit the date in Bucharest local time. Each memory can include a title, date, place, description, message, photo and video. Six photo groupings are suggestions in album order. Add accurate dates and stories when ready. Cat captions are based on visible details only. Select each reason by number. Letters have individual titles and bodies with a shared sign-off. The default content lives in lib/defaults.json, letters.json and reasons.json. Fixed interface text, including the English cover, lives in app/cover.tsx and app/story.tsx.
+
+The left and right slots are the cover prints. Add gallery slots with “Adaugă un loc în galerie”. The local selection uses all 35 supplied photos in the private gallery. The Partners in Crime slot uses the funny faces photo until replaced. Save before preview. Reopen the album to see another person's changes. Avoid editing the book in two tabs, since a save replaces the full book.
+
+Use JPG, PNG, WebP or AVIF pictures, MP4 for video and MP3 or M4A for voice on iPhone. Use only files you are authorized to share. Without a voice file, chapter VIII is hidden. Background audio starts only after enabling it. Adventure completion is shared. Only the contributor can edit their own title, photo, date or memory. Wishes are per account. Favorites, discoveries and reading progress stay in the current browser.
+
+The ZIP contains saved or currently edited book data and loaded adventures, with their referenced media. Keep it private. Wishes, account credentials and browser progress are excluded. Export the original private preview before adding demo uploads. The one-time import control on the hosted admin accepts local JPG archives from this preview. It imports the book and its photos. Keep hosted backups separately for manual restoration. Removing a reference does not destroy a stored object.

@@ -1,0 +1,8 @@
+.private
+.env*
+tmp
+.taste-skill
+test-results
+.next
+playwright-report
+node_modules

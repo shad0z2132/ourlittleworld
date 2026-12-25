@@ -1,0 +1,479 @@
+/* The index and letters use the reader's paper. The night album uses a dark photo mount. */
+.winter dialog:is(.contentsDialog, .letterDialog, .albumDialog) {
+  --panel-height: min(
+    92dvh,
+    calc(
+      100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px
+    ),
+    830px
+  );
+  --inset: clamp(18px, 4vw, 32px);
+  --stock: #fff9e9;
+  --ink: #502a36;
+  --muted: #765140;
+  --line: #cfb995;
+  --wash: #f3e7d2;
+  --accent: var(--cranberry);
+  width: min(94vw, 580px);
+  max-width: calc(
+    100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px
+  );
+  max-height: var(--panel-height);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--stock);
+  color: var(--ink);
+}
+.winter dialog:is(.contentsDialog, .letterDialog, .albumDialog) > .paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: var(--panel-height);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  box-shadow: none;
+  background: var(--stock);
+  color: var(--ink);
+}
+.winter dialog:is(.contentsDialog, .letterDialog, .albumDialog) .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--stock);
+  border: 1px solid var(--line);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.winter
+  dialog:is(.contentsDialog, .letterDialog, .albumDialog)
+  .close:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: var(--wash);
+}
+.dialogHeading {
+  flex: none;
+  padding: 20px 70px 15px var(--inset);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.winter .dialogHeading h3 {
+  font: 480 clamp(29px, 4.5vw, 39px)/1.08 var(--heading);
+  letter-spacing: -0.035em;
+}
+.dialogHeading p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 700 14px/1.35 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.contentsBody,
+.letterBody,
+.mosaic {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.contentsBody {
+  padding: 6px var(--inset) 18px;
+}
+.indexShortcuts,
+.indexExtras,
+.indexFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.contentsBody .line {
+  border: 0;
+  border-radius: 3px;
+}
+.contentsBody :is(.indexShortcuts, .indexExtras) .line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  padding: 0;
+  font: 750 14px/1.3 var(--ui);
+  color: var(--muted);
+}
+.chapterIndex {
+  margin-block: 4px 6px;
+  padding-block: 8px;
+  border-block: 1px solid var(--line);
+}
+.chapterIndex .line {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 8px;
+  color: var(--ink);
+  font: 500 clamp(16px, 2.4vw, 19px)/1.3 var(--body);
+}
+.indexNumeral,
+.indexPage {
+  flex: none;
+  color: var(--muted);
+  font: 600 14px/1.3 var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.indexNumeral {
+  width: 2.35em;
+}
+.indexTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.indexLeader {
+  flex: 1 0 8px;
+  border-bottom: 1px dotted var(--line);
+}
+.indexPage {
+  min-width: 1.4em;
+  text-align: right;
+}
+.chapterIndex .line[aria-current="location"] {
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 650;
+}
+.winter .contentsBody .line:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contentsBody .touchHint,
+.indexFooter {
+  color: var(--muted);
+  text-align: left;
+  font: 600 13px/1.5 var(--ui);
+}
+.contentsBody .touchHint {
+  margin: 6px 0 12px;
+}
+.indexFooter {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.indexFooter :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letterBody {
+  text-align: left;
+  padding: clamp(24px, 5vw, 44px) var(--inset) 20px;
+  background: linear-gradient(
+    176deg,
+    transparent 48%,
+    #b0824c0e 50%,
+    #fffdf480 50.3%,
+    transparent 53%
+  );
+}
+.letterBody:focus-visible {
+  outline-offset: -5px;
+}
+.winter .letterBody h3 {
+  padding-right: 36px;
+  color: var(--accent);
+  font: 480 clamp(24px, 4.8vw, 35px)/1.12 var(--heading);
+  text-wrap: balance;
+}
+.letterBody h3::after {
+  display: block;
+  content: "";
+  width: 54px;
+  margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.letterBody .text-left {
+  font: 400 clamp(16px, 2vw, 18px)/1.7 var(--body);
+  text-wrap: pretty;
+}
+.winter .letterBody .sign {
+  margin: 18px 0 0;
+  text-align: right;
+  color: var(--accent);
+  font-size: clamp(30px, 4vw, 38px);
+}
+.letterNav,
+.albumNavigation {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 7px var(--inset);
+}
+.letterNav {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 700 14px/1.3 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+:is(.letterNav, .albumNavigation, .albumTools) button:not(.gridToggle) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.winter
+  dialog
+  :is(.letterNav, .albumNavigation, .albumTools)
+  button:enabled:is(:hover, :focus-visible) {
+  background: var(--wash);
+  color: var(--accent);
+}
+:is(.letterNav, .albumNavigation) button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.winter dialog.albumDialog {
+  width: min(95vw, 790px);
+  --mat: #e8dfcb;
+}
+.winter.night dialog.albumDialog {
+  --stock: #193b34;
+  --mat: #102925;
+  --ink: #fff5dd;
+  --muted: #ddcda9;
+  --line: #6f8069;
+  --wash: #2b4e43;
+  --accent: #ffda95;
+}
+.winter .albumDialog > .paper {
+  height: var(--panel-height);
+}
+.albumTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 8px;
+  padding: 12px 66px 12px var(--inset);
+}
+.gridToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 5px;
+  font: 750 15px/1.3 var(--ui);
+  color: var(--ink);
+}
+.mosaic {
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 15px);
+  padding: var(--inset);
+}
+.mosaic button {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  padding: 4px 4px 0;
+  border-radius: 2px;
+  background: #fff8e9;
+  color: #633d36;
+  box-shadow: 0 2px 5px #0e190e33;
+}
+.mosaic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 36%;
+  margin: 0;
+  max-height: none;
+}
+.mosaic span {
+  display: block;
+  padding: 3px;
+  text-align: right;
+  font: 750 11px/1.2 var(--ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.albumMat {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--mat);
+}
+.swipePhoto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.8vw, 18px);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.swipePhoto:active {
+  cursor: grabbing;
+}
+.swipePhoto img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 2px solid #fff7e6;
+  object-fit: contain;
+  box-shadow: 0 4px 16px #0c180c4d;
+  pointer-events: none;
+}
+.albumNavigation {
+  height: max(74px, 4.6rem);
+  grid-template-rows: minmax(0, 1fr);
+}
+.albumLegend {
+  min-width: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.albumLegend span {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 600 clamp(22px, 3.4vw, 29px)/1.05 var(--hand);
+}
+.winter .albumLegend small {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font: 750 13px/1.3 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.negatives {
+  display: flex;
+  justify-content: center;
+  flex: none;
+  gap: clamp(5px, 1.7vw, 12px);
+  padding: 10px 8px 13px;
+  border-top: 1px solid var(--line);
+  background: var(--mat);
+}
+.negatives button {
+  width: clamp(44px, 13vw, 70px);
+  height: clamp(44px, 11vw, 58px);
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  opacity: 0.75;
+}
+.negatives button[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.negatives img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 1px;
+  object-fit: cover;
+  object-position: center 36%;
+}
+.slideTime {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: slideProgress linear both;
+}
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (min-width: 620px) {
+  .mosaic {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) {
+  .mosaic button:hover {
+    transform: translateY(-2px);
+    color: #633d36;
+  }
+  .negatives button:hover {
+    opacity: 1;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .albumTools {
+    padding-block: 4px;
+  }
+  .albumDialog .negatives {
+    display: none;
+  }
+  .albumNavigation {
+    height: max(48px, 3rem);
+    padding-block: 2px;
+  }
+  .winter dialog.albumDialog .close {
+    top: 4px;
+  }
+}
+
+.promiseKeepsake {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: .7rem;
+  border: 1px solid #c5a367;
+  border-radius: 1rem;
+  color: #fff3d9;
+  background: #294a40;
+  text-align: left;
+  cursor: pointer;
+}
+.promiseKeepsake img {
+  flex: none;
+  width: 4.2rem;
+  height: 5rem;
+  border-radius: .55rem;
+  object-fit: cover;
+  object-position: center 70%;
+}
+.promiseKeepsake span { flex: 1; font-size: .85rem; line-height: 1.45; }
+.promiseKeepsake strong { display: block; color: #ffe0a7; font: bold 1.15rem Georgia, serif; margin-bottom: .3rem; }

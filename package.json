@@ -1,0 +1,46 @@
+{
+  "name": "gabriel-paula",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "demo": "next start -H 127.0.0.1",
+    "lint": "eslint app lib tests",
+    "check": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/lora": "^5.2.0",
+    "@fontsource-variable/nunito-sans": "^5.2.0",
+    "@fontsource/allura": "^5.2.0",
+    "@supabase/ssr": "^0.10.0",
+    "@supabase/supabase-js": "^2.90.0",
+    "gsap": "^3.13.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^0.577.0",
+    "luxon": "^3.7.2",
+    "motion": "^12.0.0",
+    "next": "16.5.3",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56",
+    "@tailwindcss/postcss": "^4",
+    "@types/luxon": "^3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "prettier": "^3.6.0",
+    "tailwindcss": "^4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+.next
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.taste-skill
+test-results
+playwright-report
+tmp
+supabase/.temp
+
+.private/
+

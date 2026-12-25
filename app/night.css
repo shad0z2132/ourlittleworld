@@ -1,0 +1,360 @@
+/* A night on the lake */
+.night {
+  --ivory: #fff5da;
+  --honey: #ffd998;
+  --mauve: #d2bef7;
+  --glass: #fef2ff15;
+  --rim: #ffecd23b;
+  --deep: #17162e;
+  --wine: #522039;
+  background: #101330;
+  isolation: isolate;
+}
+.night .cover {
+  background: linear-gradient(#121535, #695596);
+  min-height: 100dvh;
+  color: var(--ivory);
+}
+.sky,
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.night .cover:after {
+  opacity: 0.075;
+  mix-blend-mode: screen;
+}
+@keyframes drift {
+  50% {
+    translate: 0 -7px;
+  }
+}
+.night .print {
+  border-radius: 0.24cqw;
+}
+.night .invite {
+  top: 41%;
+  width: 30%;
+  left: 35%;
+  transform: rotate(-3deg);
+  isolation: isolate;
+}
+.night .invite .mail {
+  background: #ffceb0;
+  border: 1px solid #fff4d7;
+  border-radius: 0.65cqw;
+  box-shadow:
+    inset 0 1px white,
+    0 2px #c28372,
+    0 2cqw 4cqw -1.8cqw #2b1130;
+  filter: drop-shadow(0 0 18px #ffc07452);
+}
+.night .invite .inside {
+  background: linear-gradient(160deg, #bf7562, #f4c38f);
+}
+.night .invite .pocket {
+  background:
+    linear-gradient(145deg, transparent 48%, #ac554b 50%, transparent 51%),
+    linear-gradient(215deg, #ffdeca 49%, #b76f60 50%, #ffdec6 51%);
+}
+.night .invite .pocket:after {
+  background: linear-gradient(#ecb899, #ffe2c9 65%, #fff2dc);
+}
+.night .invite .flap {
+  background: #be7457;
+}
+.night .invite .flap:after {
+  background: linear-gradient(170deg, #fffcdf, #ffd8b9 52%, #e09a7d);
+}
+.night .invite .stitches {
+  border: 1px solid #b277455e;
+  outline: 1px solid #fff8df99;
+  outline-offset: 3px;
+}
+.night .invite .address {
+  font: 400 3.5cqw/1 Allura;
+  color: #63243c;
+  top: 11%;
+  text-shadow: 0 1px #ffe4c5;
+}
+.night .invite .seal {
+  width: 23%;
+  left: 38.5%;
+  top: 39%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    ellipse at 42% 34%,
+    #ea6870,
+    #b32a43 50%,
+    #7d0e25 56%,
+    #ef6961 64%,
+    #9b2034 72%
+  );
+  box-shadow:
+    inset 1px 3px 4px #fff3ad91,
+    0 3px 0 #7e2630,
+    0 6px 9px #72233977;
+  filter: none;
+  border-radius: 49% 53% 46% 54%/52% 47% 54% 46%;
+}
+.night .invite .seal svg {
+  display: none;
+}
+.night .invite .seal span {
+  font: 400 2.65cqw/1 Allura;
+  color: #ffdfa8;
+  letter-spacing: -0.08em;
+  top: 35%;
+  text-shadow: 0 2px 2px #782338;
+}
+.hint button:first-child,
+.corner button,
+.joinLink,
+.retry,
+.stars {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.night .primary {
+  outline: 0;
+  box-shadow:
+    0 0 0 1px #fff3cb,
+    0 0 28px #ffce906b,
+    0 6px 14px #2016315e;
+  background: linear-gradient(120deg, #fff6d8, #ffceac);
+  color: #441831;
+  font: 800 clamp(17px, 1.58cqw, 23px)/1.4 var(--ui);
+  padding: 0.8em 1.6em;
+}
+.hint button:hover svg {
+  translate: 3px 0;
+}
+.corner {
+  position: absolute;
+  z-index: 4;
+  top: max(22px, env(safe-area-inset-top));
+  left: max(28px, env(safe-area-inset-left));
+  color: var(--ivory);
+  font: 34px Allura;
+}
+.night .controls {
+  right: max(28px, env(safe-area-inset-right));
+  top: max(22px, env(safe-area-inset-top));
+}
+.night .controls button,
+.night .close,
+.corner button {
+  border: 1px solid var(--rim);
+  background: #19163173;
+  backdrop-filter: blur(16px);
+  color: var(--ivory);
+  box-shadow: inset 0 1px #ffffff12;
+  transition: background 0.3s;
+}
+.corner button {
+  padding: 0 17px;
+  border-radius: 30px;
+  font-size: 16px;
+  gap: 9px;
+}
+.night .controls button:hover,
+.corner button:hover,
+.night .close:hover {
+  background: #443962;
+}
+.night .opening .note {
+  color: var(--wine);
+}
+.night .center {
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at 50% 12%, #56407e91, transparent 60%),
+    radial-gradient(#ffe8bd66 0.8px, transparent 1.3px) 0 0/79px 71px,
+    radial-gradient(#fff9 0.6px, transparent 1px) 12px 9px/53px 61px,
+    linear-gradient(150deg, #111631, #271c43 62%, #443056);
+  background-attachment: fixed;
+}
+.night dialog .paper,
+.night .center .paper {
+  color: var(--ivory);
+  border: 1px solid #ffe6c633;
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 26px 90px -24px #06051991;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #332b51f5, #201d3af5);
+}
+.night dialog h3 {
+  font-weight: 430;
+  line-height: 1.12;
+}
+.night dialog small,
+.night .hand,
+.night .sign,
+.night .drop:first-letter {
+  color: var(--honey);
+}
+.night .reader button:hover,
+.night dialog button:hover {
+  color: #ffb892;
+}
+.night .reader .primary:hover {
+  color: var(--wine);
+}
+.night .chapter :is(.map, .trail, .clock, .letters .mail, .counter > div) {
+  color: var(--wine);
+}
+.night .chapters button,
+.night .map button:hover,
+.night .trail button:hover,
+.night .scene6 button:hover {
+  color: var(--rose);
+}
+.night .map button,
+.night .letters button {
+  font-size: 23px;
+}
+.night .letters .mail {
+  border: 1px solid #ffdcbe;
+}
+.night .portrait {
+  border-radius: 8px;
+  background: #fff2db;
+}
+.night .scene4 .garden {
+  border-color: #ffdc9e77;
+  box-shadow: 0 0 44px #ffb8822b;
+}
+.stars {
+  margin: 0 auto;
+}
+.night dialog {
+  border-radius: 28px;
+  background: #201c3a;
+}
+.night dialog::backdrop {
+  background: #07081ac9;
+  backdrop-filter: blur(10px);
+}
+.night .line {
+  border-color: #ffffff21;
+}
+.heartSky {
+  width: min(100%, 385px);
+  aspect-ratio: 1.23;
+  position: relative;
+  margin: 0 auto;
+  background: radial-gradient(ellipse, #e17d9a30, transparent 67%);
+}
+.heartSky svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  filter: drop-shadow(0 0 4px #f4a1bf);
+}
+.heartSky button {
+  width: 44px;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  font-size: 30px;
+  color: #fae3aa;
+}
+.heartSky button.nextStar {
+  color: white;
+  animation: guide 1.3s ease-in-out infinite alternate;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 16px #febe72;
+  outline: 1px solid #ffe1a0;
+  border-radius: 50%;
+}
+@keyframes guide {
+  to {
+    scale: 1.08;
+    box-shadow: 0 0 20px #ffbb88a0;
+  }
+}
+.heartSky .litStar {
+  opacity: 1;
+  text-shadow: 0 0 11px #ffd36c;
+}
+.heartSky span {
+  position: absolute;
+  top: 41%;
+  left: 25%;
+  width: 50%;
+  font: clamp(28px, 7vw, 46px) Allura;
+  color: #ffedc9;
+}
+.join .sign {
+  margin: 0.5em 0;
+}
+.join img {
+  width: 150px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: rotate(-5deg);
+  border: 5px solid ivory;
+}
+@media (prefers-reduced-motion: reduce) {
+  .night * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.heartSky {
+  touch-action: none;
+  user-select: none;
+}
+.caught {
+  position: absolute;
+  height: 34px;
+  width: 34px;
+  margin: -17px;
+  border-radius: 50%;
+  background: #fffadd;
+  box-shadow: 0 0 44px 22px #ffbd5b;
+  pointer-events: none;
+}
+.scene4 progress {
+  width: min(270px, 75%);
+  display: block;
+  height: 5px;
+  margin: 0 auto 30px;
+  border: 0;
+  accent-color: #e8a759;
+  border-radius: 5px;
+  background: #ae88ad50;
+  overflow: hidden;
+}
+.scene4 progress::-webkit-progress-bar {
+  background: transparent;
+}
+.scene4 progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #ffaf93, #ffce78);
+}
+.night .opening .flap:after {
+  background: linear-gradient(#ffcead, #feb695);
+}
+.night .opening .note {
+  border: 3px double #dd995d;
+  padding-top: 8%;
+  color: var(--wine);
+}
+.day .join {
+  color: #402246;
+  background: #241435;
+  border-radius: 18px;
+  padding: 12px;
+  color: #ffe8b1;
+}
+.day .join .sign {
+  color: #ffd39e;
+}
+
