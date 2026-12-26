@@ -77,7 +77,7 @@ function populateAlbum(book: Session["book"], folder: "photos" | "local") {
     room: photo(18),
     secretPhoto: photo(31),
     couple: photo(26),
-    finale: photo(25),
+    finale: photo(45),
     poster: photo(33),
     writing: photo(20),
     desk: photo(26),
