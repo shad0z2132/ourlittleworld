@@ -78,7 +78,7 @@
 }
 .contentsBody,
 .letterBody,
-.mosaic {
+.albumCollection {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -253,16 +253,22 @@
 
 .winter dialog.albumDialog {
   width: min(95vw, 790px);
-  --mat: #e8dfcb;
+  --mat: #ede5f1;
+  --stock: #fcf8fa;
+  --ink: #3e2d50;
+  --muted: #685279;
+  --line: #c9b9d8;
+  --wash: #eee1f7;
+  --accent: #784796;
 }
 .winter.night dialog.albumDialog {
-  --stock: #193b34;
-  --mat: #102925;
-  --ink: #fff5dd;
-  --muted: #ddcda9;
-  --line: #6f8069;
-  --wash: #2b4e43;
-  --accent: #ffda95;
+  --stock: #302942;
+  --mat: #201d33;
+  --ink: #fff6ff;
+  --muted: #e0cdec;
+  --line: #746489;
+  --wash: #433653;
+  --accent: #dfb9fc;
 }
 .winter .albumDialog > .paper {
   height: var(--panel-height);
@@ -283,13 +289,16 @@
   font: 750 15px/1.3 var(--ui);
   color: var(--ink);
 }
+.albumCollection {
+  padding: clamp(12px, 3vw, 24px);
+  background: var(--mat);
+}
 .mosaic {
   display: grid;
   align-content: start;
   grid-auto-rows: max-content;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 15px);
-  padding: var(--inset);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 16px);
 }
 .mosaic button {
   display: grid;
@@ -297,12 +306,13 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   min-width: 0;
-  padding: 4px 4px 0;
-  border-radius: 2px;
-  background: #fff8e9;
-  color: #633d36;
-  box-shadow: 0 2px 5px #0e190e33;
+  padding: 5px 5px 0;
+  border-radius: 10px;
+  background: #f9f4fc;
+  color: #55416c;
+  box-shadow: 0 3px 9px #1a122f40;
 }
+.mosaic button[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mosaic img {
   display: block;
   width: 100%;
@@ -312,10 +322,11 @@
   object-position: center 36%;
   margin: 0;
   max-height: none;
+  border-radius: 6px;
 }
 .mosaic span {
   display: block;
-  padding: 3px;
+  padding: 5px 4px;
   text-align: right;
   font: 750 11px/1.2 var(--ui);
   font-variant-numeric: tabular-nums;
@@ -351,9 +362,10 @@
   max-width: 100%;
   max-height: 100%;
   margin: 0;
-  border: 2px solid #fff7e6;
+  border: 2px solid #f4eafa;
+  border-radius: 10px;
   object-fit: contain;
-  box-shadow: 0 4px 16px #0c180c4d;
+  box-shadow: 0 4px 16px #16102650;
   pointer-events: none;
 }
 .albumNavigation {
@@ -392,7 +404,7 @@
   height: clamp(44px, 11vw, 58px);
   padding: 2px;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 7px;
   opacity: 0.75;
 }
 .negatives button[aria-pressed="true"] {
@@ -403,7 +415,7 @@
   width: 100%;
   height: 100%;
   margin: 0;
-  border-radius: 1px;
+  border-radius: 4px;
   object-fit: cover;
   object-position: center 36%;
 }
@@ -423,15 +435,18 @@
     transform: scaleX(1);
   }
 }
-@media (min-width: 620px) {
+@media (min-width: 520px) {
   .mosaic {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+@media (min-width: 760px) {
+  .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (hover: hover) {
   .mosaic button:hover {
     transform: translateY(-2px);
-    color: #633d36;
+    color: #643c80;
   }
   .negatives button:hover {
     opacity: 1;
@@ -460,10 +475,10 @@
   width: 100%;
   margin: 0 0 1rem;
   padding: .7rem;
-  border: 1px solid #c5a367;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  color: #fff3d9;
-  background: #294a40;
+  color: var(--ink);
+  background: var(--wash);
   text-align: left;
   cursor: pointer;
 }
@@ -475,5 +490,13 @@
   object-fit: cover;
   object-position: center 70%;
 }
-.promiseKeepsake span { flex: 1; font-size: .85rem; line-height: 1.45; }
-.promiseKeepsake strong { display: block; color: #ffe0a7; font: bold 1.15rem Georgia, serif; margin-bottom: .3rem; }
+.promiseKeepsake span { flex: 1; font: 550 .9rem/1.4 var(--ui); }
+.promiseKeepsake strong { display: block; color: var(--accent); font: 600 1.15rem/1.2 var(--heading); margin-bottom: .3rem; }
+.promiseKeepsake svg { flex: none; }
+@media (max-width: 370px) {
+  .promiseKeepsake { gap: .65rem; padding: .6rem; }
+  .promiseKeepsake img { width: 3.6rem; }
+  .promiseKeepsake svg { display: none; }
+  .albumTools { padding-left: 12px; }
+  .gridToggle { font-size: 14px; }
+}

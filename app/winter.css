@@ -1580,11 +1580,11 @@
     gap: 7px;
   }
   .plaque {
-    width: min(42%, 18svh, 210px);
+    width: min(70%, 27svh, 244px);
   }
   .plate .portrait img {
     aspect-ratio: 1;
-    max-height: 220px;
+    max-height: 244px;
   }
   .caption {
     font-size: 26px;
@@ -1613,47 +1613,22 @@
   }
   .chapterHeading.withPrint {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(74px, 22vw, 122px);
-    gap: clamp(12px, 4vw, 26px);
-    align-items: center;
-    text-align: left;
-    padding: 5px 2px 18px 0;
+    justify-items: center;
+    gap: 16px;
+    padding: 5px 0 18px;
     margin-bottom: 12px;
-    border-bottom: 1px solid #b58b545c;
   }
-  .winter .withPrint small {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-  }
-  .winter .chapter .withPrint h2 {
-    font-size: clamp(23px, 6.3vw, 34px);
-    line-height: 1.1;
-    margin: 0;
-  }
-  .winter .withPrint h2::after { display: none; }
   .marginPrint {
     position: relative;
     display: block;
-    padding: 4px 4px 14px;
-    background: #fffdf6;
-    rotate: 4deg;
+    width: min(76%, 29svh, 250px);
     box-shadow: 1px 3px 6px #55281d3b;
   }
   .marginPrint img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: center 36%;
-  }
-  .marginPrint::before {
-    content: "";
-    position: absolute;
-    width: 46%;
-    height: 12px;
-    top: -5px;
-    left: 28%;
-    rotate: -9deg;
-    background: repeating-linear-gradient(45deg, #e6cda3d4 0 3px, #f8e6c8c9 3px 6px);
+    object-position: center 38%;
   }
   .marginPrint svg {
     position: absolute;
@@ -1702,7 +1677,7 @@
   }
 
   .winter .recto .trail {
-    max-width: min(100%, 36svh);
+    max-width: min(100%, 450px);
     margin-top: 5px;
     gap: 10px;
     padding: 10px;
@@ -2307,19 +2282,12 @@
   .winter .chapterHeading { padding-bottom: .35rem; }
   .winter .chapterHeading h2 { margin-bottom: .4rem; }
   .winter .chapter .caption { color: #674279; rotate: 0deg; margin-top: 6px; }
-  .winter .chapter .chapterHeading.withPrint { text-align: left; }
-  .winter .chapter .chapterHeading.withPrint small {
-    letter-spacing: .07em;
-    white-space: nowrap;
-    font-size: clamp(10px, 2.8vw, 12px);
-  }
-  .winter .chapter .marginPrint { rotate: 0deg; padding: 4px; border-radius: 50% 50% 7px 7px / 35% 35% 7px 7px; background: #eadff0; }
-  .winter .chapter .marginPrint::before { display: none; }
+  .winter .chapter .marginPrint { padding: 5px; border-radius: 50% 50% 12px 12px / 35% 35% 12px 12px; background: #eadff0; }
   .winter .chapter .marginPrint img { display: block; border-radius: inherit; }
   .winter .chapter .marginPrint svg { right: 7px; bottom: 7px; border-radius: 50%; padding: 4px; width: 23px; height: 23px; background: #332440d9; color: white; }
   .winter .chapter :is(.giftLetter > button, .ringPhoto) {
     display: block;
-    width: min(64%, 192px);
+    width: min(82%, 34svh, 275px);
     padding: 5px;
     margin: 12px auto 22px;
     border-radius: 50% 50% 12px 12px / 35% 35% 12px 12px;
@@ -2330,13 +2298,18 @@
   }
   .winter .chapter :is(.giftLetter, .ringPhoto) img { display: block; width: 100%; height: auto; border-radius: inherit; }
   .winter .chapter .ringPhoto img { aspect-ratio: 1; object-fit: cover; object-position: center 78%; }
-  .winter .chapter .ringPhoto { width: min(74%, 234px); }
+  .winter .chapter .ringPhoto { width: min(88%, 42svh, 300px); }
+  .winter .chapter .greetingPhoto { width: min(76%, 30svh, 244px); }
+  .winter .scene9 .treeWish button { width: 41%; }
+  .winter .scene3 .familyPrints:has(figure) { padding: 0 2%; gap: 7px 10px; }
+  .winter .scene3 .familyPrints figure img { aspect-ratio: 1.25; }
+  .winter .scene3 .familyPrints .portrait img { max-height: none; }
   .winter .scene0 .plate { gap: 12px; }
   .winter .scene0 .verso { padding-top: 18px; }
   .winter .scene9 .toGreeting { color: var(--violet-ink); border-color: #b7a3c4; }
   .winter .scene3 .family > button:first-of-type { width: 42px; right: -5%; bottom: -5%; }
   .winter .scene3 .family > button:last-of-type { width: 42px; top: -8%; left: -3%; }
-  .winter .chapter .recto .trail { padding: 14px; gap: 12px; }
+  .winter .chapter .recto .trail { padding: 10px; gap: 10px; }
   .winter .chapter .recto .trail .traveller { font-size: 15px; padding: 4px 7px; }
 }
 @media (max-width: 370px) {

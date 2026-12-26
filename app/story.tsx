@@ -673,7 +673,9 @@ export default function Story({ initial }: { initial: Session | null }) {
                 const dedicationPage = page === 6 && leaf === leafCount - 1;
                 const pagePhoto = ringPage ? m.promiseRing : dedicationPage ? m.frame12 : m[pagePhotos[pageNumber]];
                 const illustration = pagePhoto || m[girl ? "girl" : frontPhotos[page]] || "";
-                const marginPhoto = page !== 0 && page !== 7 && page !== 9 && pagePhoto;
+                const marginPhoto = [2, 4, 5, 6, 8].includes(page) && !ringPage && photos.includes(illustration)
+                  ? illustration
+                  : null;
                 return (
                   <article
                     inert={index === 1}
@@ -766,7 +768,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                         </div>
                       </div>
                       <div className="recto">
-                        <header className={"chapterHeading" + (marginPhoto && !ringPage ? " withPrint" : "")}>
+                        <header className={"chapterHeading" + (marginPhoto ? " withPrint" : "")}>
                           <div>
                             <small aria-live="polite">
                               Capitolul {roman[page]}
@@ -774,7 +776,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                             </small>
                             {page !== 9 && <h2>{dedicationPage ? "Tot ce n-am știut să îți spun" : ringPage ? "Inelul nostru de promisiune" : b.titles[page]}</h2>}
                           </div>
-                          {marginPhoto && !ringPage && (
+                          {marginPhoto && (
                             <button
                               className="marginPrint"
                               aria-label={"Mărește fotografia de la pagina " + pageNumber}

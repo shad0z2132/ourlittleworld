@@ -108,33 +108,36 @@ export function PhotoAlbum({
                     : " de fotografii")}
             </p>
           </header>
-          {ringIndex >= 0 && (
-            <button type="button" className="promiseKeepsake" onClick={() => {
-              setFrame(ringIndex);
-              switchView(false);
-            }}>
-              <Photo value={photos[ringIndex]} alt="" />
-              <span><strong>Inelul nostru de promisiune</strong>
-                Îți amintești ce ți-am spus despre inelul ăsta? Promisiunea mea e aceeași și azi.
-              </span>
-              <ArrowRight size={18} aria-hidden />
-            </button>
-          )}
-          <div className="mosaic">
-            {photos.map((value, i) => (
-              <button
-                key={i}
-                ref={i === frame ? selectedThumb : undefined}
-                aria-label={"Deschide fotografia " + (i + 1)}
-                onClick={() => {
-                  setFrame(i);
-                  switchView(false);
-                }}
-              >
-                <Photo value={value} loading={i < 9 ? "eager" : "lazy"} />
-                <span aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+          <div className="albumCollection">
+            {ringIndex >= 0 && (
+              <button type="button" className="promiseKeepsake" onClick={() => {
+                setFrame(ringIndex);
+                switchView(false);
+              }}>
+                <Photo value={photos[ringIndex]} alt="" />
+                <span><strong>Inelul nostru de promisiune</strong>
+                  Îți amintești ce ți-am spus despre inelul ăsta? Promisiunea mea e aceeași și azi.
+                </span>
+                <ArrowRight size={18} aria-hidden />
               </button>
-            ))}
+            )}
+            <div className="mosaic">
+              {photos.map((value, i) => (
+                <button
+                  key={i}
+                  ref={i === frame ? selectedThumb : undefined}
+                  aria-current={i === frame ? "true" : undefined}
+                  aria-label={"Deschide fotografia " + (i + 1)}
+                  onClick={() => {
+                    setFrame(i);
+                    switchView(false);
+                  }}
+                >
+                  <Photo value={value} loading={i < 9 ? "eager" : "lazy"} />
+                  <span aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </>
       ) : (
