@@ -2,6 +2,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import BookLoader from "./book-loader";
 
+const durationMs = 4000;
+const progressMs = durationMs * 0.8;
+
 export default function BookEntrance({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
@@ -10,8 +13,8 @@ export default function BookEntrance({ children }: { children: ReactNode }) {
     let frame: number;
     function tick(now: number) {
       const elapsed = now - start;
-      setProgress(Math.min(100, Math.floor(elapsed / 16)));
-      if (elapsed < 2000) frame = requestAnimationFrame(tick);
+      setProgress(Math.min(100, Math.floor(100 * elapsed / progressMs)));
+      if (elapsed < durationMs) frame = requestAnimationFrame(tick);
       else setReady(true);
     }
     frame = requestAnimationFrame(tick);
