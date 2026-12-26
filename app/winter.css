@@ -2145,3 +2145,13 @@
   .giftLetter > button { display: block; margin: .4rem auto 1rem; padding: 4px; background: #fff9f3; transform: rotate(-2deg); }
   .giftLetter img { height: min(28vh, 220px); width: auto; display: block; }
 }
+
+.winter .recto .fireflyHint {
+  margin: .5rem auto;
+  padding: .55rem .9rem;
+  border-radius: .75rem;
+  background: #ede4f4;
+  color: #503461;
+  font: 650 1rem/1.45 var(--ui);
+  text-align: center;
+}

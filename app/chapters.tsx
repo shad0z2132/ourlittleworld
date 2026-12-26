@@ -284,6 +284,7 @@ export function Garden({ s }: { s: Session }) {
   const liked = data.fav.includes(index);
   return (
     <>
+      <p className="fireflyHint">Atinge un licurici și vei descoperi un motiv pentru care te iubesc.</p>
       <div
         className="garden"
         style={
@@ -295,7 +296,6 @@ export function Garden({ s }: { s: Session }) {
         {!s.book.media.garden && <Sky quiet />}
         <Petals lights pick={pick} seen={data.seen} />
       </div>
-      <p className="hand">Atinge un licurici</p>
       <progress
         aria-label="Motive descoperite"
         value={data.seen.length}
