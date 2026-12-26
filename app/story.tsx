@@ -116,7 +116,7 @@ export default function Story({ initial }: { initial: Session | null }) {
     [egg, show] = useState(-1),
     [audio, panel] = useState(false),
     [volume, level] = useState(0.45),
-    [mute, silence] = useState(true),
+    [mute, silence] = useState(false),
     [talk, talking] = useState(false),
     [wish, write] = useState(""),
     [msg, status] = useState(""),
@@ -180,6 +180,20 @@ export default function Story({ initial }: { initial: Session | null }) {
       }
     }
   }, [mute, volume, page, talk, m]);
+  useEffect(() => {
+    if (mute || talk || !m?.music) return;
+    const player = document.querySelector<HTMLAudioElement>('audio[data-track="music"]');
+    if (!player) return;
+    const retry = () => {
+      if (player.paused) void player.play().catch(() => {});
+    };
+    document.addEventListener("click", retry, true);
+    document.addEventListener("keydown", retry, true);
+    return () => {
+      document.removeEventListener("click", retry, true);
+      document.removeEventListener("keydown", retry, true);
+    };
+  }, [mute, talk, m?.music]);
   const fx = useCallback(
     (k: string) => {
       const a = document.querySelector<HTMLAudioElement>(

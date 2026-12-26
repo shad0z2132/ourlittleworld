@@ -32,6 +32,7 @@ export function useSession(initial: Session | null) {
 export function src(v: string) {
   return !v
     ? ""
+    : v === "audio/crazy-for-you.mp3" ? "/" + v
     : /^(?:local|photos)\/\d+\.jpg$/.test(v)
       ? "/" + v
       : v.startsWith("data:")
