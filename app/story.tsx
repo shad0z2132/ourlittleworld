@@ -765,6 +765,11 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {page === 1 && (
                           <>
+                            <div className="text-left">
+                              {b.text.baiatulSiFata?.split("\n\n").map((paragraph, i, paragraphs) => (
+                                <p key={i}>{i === paragraphs.length - 1 ? <strong>{paragraph}</strong> : paragraph}</p>
+                              ))}
+                            </div>
                             <Timeline b={b} secret={secret} />
                             {photos.length > 0 && (
                               <button
