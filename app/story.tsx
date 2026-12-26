@@ -831,7 +831,9 @@ export default function Story({ initial }: { initial: Session | null }) {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.65 }}
                               >
-                                {p}
+                                {p.split(/\*\*(.+?)\*\*/g).map((part, index) =>
+                                  index % 2 ? <strong key={index}>{part}</strong> : part,
+                                )}
                               </motion.p>
                             ))}
                             {leaf === letter.length - 1 && (
