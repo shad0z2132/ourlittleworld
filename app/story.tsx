@@ -127,7 +127,8 @@ export default function Story({ initial }: { initial: Session | null }) {
   const [opening, ...extraPages] = (b?.text.scrisoare || "").split("\f");
   const letter = [...letterLeaves(opening), ...extraPages.map(text => text.split("\n\n"))];
   function leavesIn(chapter: number) {
-    if (chapter === 0 || (chapter === 8 && m?.promiseRing)) return 2;
+    if (chapter === 0) return 2;
+    if (chapter === 8) return m?.promiseRing ? 3 : 2;
     if (chapter === 5)
       return Math.max(1, Math.ceil((b?.letterTitles.length || 0) / 6));
     if (chapter === 6) return letter.length;
@@ -649,7 +650,8 @@ export default function Story({ initial }: { initial: Session | null }) {
                 const leafCount = leavesIn(page);
 
                 const pageNumber = chapterStarts[page] + leaf;
-                const ringPage = page === 8 && leaf === 1;
+                const ringPage = page === 8 && leaf === 1 && !!m.promiseRing;
+                const dedicationPage = page === 8 && leaf === leafCount - 1;
                 const pagePhoto = ringPage ? m.promiseRing : m[pagePhotos[pageNumber]];
                 const illustration = pagePhoto || m[girl ? "girl" : frontPhotos[page]] || "";
                 const marginPhoto = !ringPage && page !== 0 && page !== 7 && page !== 9 && pagePhoto;
@@ -750,7 +752,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                               Capitolul {roman[page]}
                               {leafCount > 1 && "  ·  " + (leaf + 1) + " / " + leafCount}
                             </small>
-                            {page !== 9 && <h2>{ringPage ? "Inelul nostru de promisiune" : b.titles[page]}</h2>}
+                            {page !== 9 && <h2>{dedicationPage ? "Tot ce n-am știut să îți spun" : ringPage ? "Inelul nostru de promisiune" : b.titles[page]}</h2>}
                           </div>
                           {marginPhoto && (
                             <button
@@ -854,7 +856,18 @@ export default function Story({ initial }: { initial: Session | null }) {
                             <p className="hand">Te iubesc, Paula.</p>
                           </div>
                         )}
-                        {page === 8 && !ringPage && (
+                        {dedicationPage && (
+                          <div className="text-left">
+                            <p>Paula, știu că de multe ori ai avut nevoie să auzi de la mine cât de mult te iubesc, cât de importantă ești pentru mine și cât de mult îmi pasă de tine.</p>
+                            <p>Adevărul este că, de multe ori, nu am știut cum să îmi exprim sentimentele. Nu găseam cuvintele potrivite și nici nu știam cum să îți arăt ceea ce simțeam.</p>
+                            <p>Am crezut că anumite lucruri se înțeleg de la sine. Acum realizez că aveai nevoie să le auzi, să le simți și să le vezi în gesturile mele de zi cu zi.</p>
+                            <p>Îmi pare rău pentru toate momentele în care te-ai simțit singură, chiar dacă eram lângă tine. Pentru toate îmbrățișările pe care puteam să ți le ofer, pentru toate cuvintele frumoase pe care puteam să ți le spun și pentru momentele în care puteam să fiu mai prezent în viața ta.</p>
+                            <p>În ultima vreme, am început să descopăr în mine sentimente pe care nu am știut niciodată să le exprim atât de profund. Simt că am atât de multe să îți spun și, pentru prima dată, îmi doresc să îți arăt toate aceste lucruri fără să le mai țin în mine.</p>
+                            <p><strong>Vreau să simți cât de mult te iubesc, fără să mai fii nevoită să te întrebi.</strong></p>
+                            <p><em>Iar de acum înainte, vreau să îți arăt asta și prin faptele mele, în fiecare zi.</em> ❤️</p>
+                          </div>
+                        )}
+                        {page === 8 && leaf === 0 && (
                           <>
                             <Trips s={s} />
                             <button
