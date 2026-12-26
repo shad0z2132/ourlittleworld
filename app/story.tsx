@@ -122,7 +122,8 @@ export default function Story({ initial }: { initial: Session | null }) {
     [backward, reverse] = useState(false),
     [tree, decorate] = useState(false),
     [lit, setLit] = useState<number[]>([]);
-  const letter = letterLeaves(b?.text.scrisoare || "");
+  const [opening, ...extraPages] = (b?.text.scrisoare || "").split("\f");
+  const letter = [...letterLeaves(opening), ...extraPages.map(text => text.split("\n\n"))];
   function leavesIn(chapter: number) {
     if (chapter === 0 || (chapter === 8 && m?.promiseRing)) return 2;
     if (chapter === 5)
