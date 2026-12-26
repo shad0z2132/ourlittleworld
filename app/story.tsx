@@ -750,9 +750,11 @@ export default function Story({ initial }: { initial: Session | null }) {
                         </header>
                         {page === 0 && (
                           <div className="firstPage">
-                            <p className="drop">
-                              {girl ? b.text.paula : b.text.inceput}
-                            </p>
+                            {(girl ? b.text.paula : b.text.inceput).split("\n\n").map((paragraph, i, paragraphs) => (
+                              <p key={i} className={i === 0 ? "drop" : undefined}>
+                                {!girl && i > 0 && i === paragraphs.length - 1 ? <strong>{paragraph}</strong> : paragraph}
+                              </p>
+                            ))}
                             <button
                               aria-label="Calculator"
                               onClick={() => secret(5)}
