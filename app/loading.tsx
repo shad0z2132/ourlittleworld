@@ -4,7 +4,8 @@ export default function Loading() {
       <div className="loaderBook" aria-hidden="true">
         <span>G &amp; P</span><i>♥</i>
       </div>
-      <p>Se deschide povestea noastră…</p>
+      <p className="loaderNote">Paula, după atâția ani, tot uit ce voiam să spun când îmi zâmbești așa.</p>
+      <small>Se deschide povestea noastră…</small>
     </div>
   );
 }

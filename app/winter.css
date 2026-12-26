@@ -2163,6 +2163,8 @@
   color: #f3deed; text-align: center;
 }
 .bookLoader p { margin: 0; font: 500 clamp(20px,5vw,29px)/1.3 var(--heading); }
+.bookLoader .loaderNote { max-width: min(31ch, 84vw); text-wrap: balance; }
+.bookLoader small { color: #d3bcd9; font: 600 .9rem/1.4 var(--ui); }
 .loaderBook {
   position: relative; display: grid; place-content: center; gap: .4rem;
   width: 82px; height: 110px; transform: rotate(-8deg);
