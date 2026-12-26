@@ -208,6 +208,7 @@ test("letters can be read in sequence with their controls in reach", async ({ pa
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   await page.locator(".invite").tap();
+  await page.getByRole("button", { name: "Începe povestea noastră" }).tap();
   await page.getByLabel("Cuprins", { exact: true }).tap();
   await page.locator(".chapterIndex button").filter({ hasText: /^VI ·/ }).tap();
   await page.locator(".letters button").last().tap();

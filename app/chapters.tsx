@@ -387,6 +387,21 @@ export function Garden({ s }: { s: Session }) {
     </>
   );
 }
+export function LetterText({ text, signature }: { text: string; signature: string }) {
+  const closing = text.match(/\n\n([^\n]+\nGabriel\.?(?: ❤️)?)$/);
+  const body = closing ? text.slice(0, closing.index) : text;
+  return (
+    <>
+      <p className="text-left">
+        {body.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+          i % 2 ? <strong key={i}>{part}</strong> : part,
+        )}
+      </p>
+      <p className="sign">{closing?.[1] ?? signature}</p>
+    </>
+  );
+}
+
 export function Letters({ b, leaf }: Props & { leaf: number }) {
   const [id, set] = useState(-1);
   return (
@@ -403,8 +418,7 @@ export function Letters({ b, leaf }: Props & { leaf: number }) {
         <Modal close={() => set(-1)} label={b.letterTitles[id]} variant="letter">
           <div className="letterBody" key={id} tabIndex={0} role="region" aria-label="Textul scrisorii">
             <h3>{b.letterTitles[id]}</h3>
-            <p className="text-left">{b.letters[id]}</p>
-            <p className="sign">{b.text.salut}</p>
+            <LetterText text={b.letters[id]} signature={b.text.salut} />
           </div>
           <nav className="letterNav" aria-label="Alte scrisori">
             <button disabled={id === 0} onClick={() => set(id - 1)} aria-label="Scrisoarea precedentă">

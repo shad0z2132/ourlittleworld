@@ -5,6 +5,8 @@ test("Romanian drafts", () => {
   expect(letters).toHaveLength(15);
   expect(reasons).toHaveLength(365);
   expect(new Set(reasons).size).toBe(365);
-  for (const l of letters)
-    expect(l.split(/\s+/).length).toBeGreaterThanOrEqual(100);
+  for (const letter of letters) {
+    expect(letter).toMatch(/\*\*[^*]+\*\*/);
+    expect(letter).toMatch(/\n\n[^\n]+\nGabriel\.(?: ❤️)?$/);
+  }
 });

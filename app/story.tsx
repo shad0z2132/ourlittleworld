@@ -48,6 +48,7 @@ import {
   Family,
   Garden,
   Letters,
+  LetterText,
   Trips,
   Portrait,
 } from "./chapters";
@@ -1126,11 +1127,7 @@ export default function Story({ initial }: { initial: Session | null }) {
             {egg === 3 && <Photo value={m.secretPhoto || m.left} />}{" "}
             {egg === 7 && <Photo value={m.poster || m.right} />}{" "}
             {egg === 6 && (
-              <p>
-                {b.letters[13]}
-                <br />
-                {b.text.salut}
-              </p>
+              <LetterText text={b.letters[13]} signature={b.text.salut} />
             )}
             {egg === 1 && (
               <>
