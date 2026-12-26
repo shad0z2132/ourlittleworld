@@ -687,7 +687,9 @@
 }
 .keepsake.left > span:last-of-type {
   display: block;
-  padding-right: 24%;
+  padding-right: 12%;
+  white-space: nowrap;
+  font-size: .76em;
 }
 .keepsake.right > span:last-of-type {
   display: block;
