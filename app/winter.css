@@ -1916,37 +1916,46 @@
 .promisePage p { margin-block: .8rem; }
 
 @media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
-  .winter .reader[data-desktop-turn] .chapter { view-transition-name: none; }
-  .reader[data-desktop-turn] .verso { view-transition-name: page-photo; }
-  .reader[data-desktop-turn] .recto { view-transition-name: page-story; }
+  .winter .reader[data-desktop-turn] .chapter {
+    view-transition-name: page-swap;
+  }
   :root:has([data-desktop-turn]) {
-    --turn-start: inset(0 100% 0 0);
-    --turn-end: inset(0 0 0 100%);
-    --turn-duration: 820ms;
-    --turn-easing: cubic-bezier(.42, 0, .28, 1);
+    --swap-travel: 100%;
   }
   :root:has([data-desktop-turn="back"]) {
-    --turn-start: inset(0 0 0 100%);
-    --turn-end: inset(0 100% 0 0);
+    --swap-travel: -100%;
   }
-  ::view-transition-group(page-photo), ::view-transition-group(page-story) {
-    animation-duration: var(--turn-duration);
-    animation-timing-function: var(--turn-easing);
+  /* The group interpolates between the measured bounds of the two spreads. */
+  ::view-transition-group(page-swap) {
+    overflow: clip;
+    isolation: isolate;
+    background: var(--paper, #f3e5cc);
+    border-radius: 12px;
+    animation-duration: 820ms;
+    animation-timing-function: cubic-bezier(.45, 0, .22, 1);
   }
-  ::view-transition-old(page-photo), ::view-transition-old(page-story) {
-    animation: desktop-page-out var(--turn-duration) var(--turn-easing) both;
+  ::view-transition-old(page-swap),
+  ::view-transition-new(page-swap) {
+    width: 100%;
+    height: auto;
+    inset: 0 auto auto 0;
     mix-blend-mode: normal;
+    animation-duration: inherit;
+    animation-timing-function: inherit;
+    animation-fill-mode: both;
   }
-  ::view-transition-new(page-photo), ::view-transition-new(page-story) {
-    animation: desktop-page-in var(--turn-duration) var(--turn-easing) both;
-    mix-blend-mode: normal;
+  ::view-transition-image-pair(page-swap) {
+    animation-duration: inherit;
+    animation-timing-function: inherit;
   }
-  @keyframes desktop-page-out {
-    from { clip-path: inset(0); }
-    to { clip-path: var(--turn-end); }
+  ::view-transition-old(page-swap) { animation-name: spread-exit; }
+  ::view-transition-new(page-swap) { animation-name: spread-enter; }
+  @keyframes spread-exit {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--swap-travel))); }
   }
-  @keyframes desktop-page-in {
-    from { clip-path: var(--turn-start); }
-    to { clip-path: inset(0); }
+  @keyframes spread-enter {
+    from { transform: translateX(var(--swap-travel)); }
+    to { transform: translateX(0); }
   }
 }
