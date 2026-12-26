@@ -76,6 +76,7 @@ const frontPhotos = [
   "player",
   "frame2",
   "finale",
+  "frame28",
 ];
 const pagePhotos: Record<number, string> = {
   6: "snapshot46",
@@ -96,6 +97,7 @@ const captions = [
   "Vocea mea",
   "La drum, împreună",
   "Crăciun fericit",
+  "Paula, sub brad",
 ];
 type Destination = { page: number; leaf: number };
 
@@ -145,7 +147,7 @@ export default function Story({ initial }: { initial: Session | null }) {
       .sort(([k], [l]) => k.localeCompare(l, "ro", { numeric: true }))
       .map(([, v]) => v),
   ].filter((v, i, arr): v is string => !!v && arr.indexOf(v) === i);
-  const pages = roman.map((_, i) => i).filter((i) => i !== 7 || m?.voice);
+  const pages = roman.map((_, i) => i).filter((i) => (i !== 7 || m?.voice) && (i !== 10 || b?.titles[10]));
   const chapterStarts: Record<number, number> = {};
   let totalPages = 0;
   for (const chapter of pages) {
@@ -290,11 +292,11 @@ export default function Story({ initial }: { initial: Session | null }) {
           behavior: reduced ? "instant" : "smooth",
         });
       else if (leaf + 1 < leafCount) go(page, leaf + 1);
-      else if (page < 9) go(page === 6 && !m?.voice ? 8 : page + 1);
+      else if (page < 9 || (page === 9 && b?.titles[10])) go(page === 6 && !m?.voice ? 8 : page + 1);
       else auto(false);
     }, 14000);
     return () => clearInterval(timer);
-  }, [automatic, menu, egg, audio, page, leaf, leafCount, go, m, reduced]);
+  }, [automatic, menu, egg, audio, page, leaf, leafCount, go, m, b, reduced]);
   function secret(i: number) {
     if (!s) {
       go(0);
@@ -847,6 +849,16 @@ export default function Story({ initial }: { initial: Session | null }) {
                             </button>
                           </>
                         )}
+                        {page === 10 && (
+                          <div className="giftLetter">
+                            <button onClick={() => viewPhoto(illustration)} aria-label="Mărește fotografia cu Paula sub brad">
+                              <Photo value={illustration} alt="Paula cu căciulă de Moș Crăciun, învelită în hârtie de cadou, lângă brad." />
+                            </button>
+                            <p>Paula, uită-te puțin la tine. Ai căciula de Moș Crăciun pe cap, o fundă în mijloc și mâinile ascunse la spate. Nici dacă ai fi stat perfect nemișcată nu cred că ai fi trecut drept un cadou. Te-ar fi dat de gol zâmbetul.</p>
+                            <p>Mi-e dragă poza asta fiindcă recunosc în ea ceva de-al nostru. Ajunge o bucată de hârtie în dungi și o idee trăsnită ca, peste ani, să mă uit la o fotografie și să-mi fie dor să fiu acolo cu tine.</p>
+                            <p className="hand">Aș mai sta un pic lângă bradul ăla. Tu cu funda, eu cu tine.</p>
+                          </div>
+                        )}
                         {page === 9 && (
                           <>
                             <button
@@ -881,6 +893,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                             ))}
                             <Heart className="endheart" />
                             <div className="row endLinks">
+                              {pages.includes(10) && <button onClick={nextPage}>Cadoul de sub brad <ArrowRight size={18} /></button>}
                               <button onClick={backPage}>
                                 <ArrowLeft size={18} /> Înapoi
                               </button>
@@ -915,8 +928,8 @@ export default function Story({ initial }: { initial: Session | null }) {
                             {pageNumber} / {totalPages}
                           </span>
                         )}
-                        <button className="primary" onClick={nextPage}>
-                          {page === 0 && !girl ? "Paula" : "Mai departe"}{" "}
+                        <button className="primary" onClick={page === 10 ? () => go(-1) : nextPage}>
+                          {page === 10 ? "Înapoi la copertă" : page === 0 && !girl ? "Paula" : "Mai departe"}{" "}
                           <ArrowRight />
                         </button>
                       </div>

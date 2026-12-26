@@ -2138,3 +2138,10 @@
 .familyPrints figure:last-child { transform: rotate(-3deg); }
 .familyPrints figure img { width: 100%; aspect-ratio: 1.45; object-fit: cover; display: block; }
 .familyPrints figcaption { color: #59416f; text-align: center; font: 600 16px/1.2 var(--hand); }
+
+.giftLetter { text-align: left; }
+.giftLetter > button { display: none; }
+@media (max-width: 940px) {
+  .giftLetter > button { display: block; margin: .4rem auto 1rem; padding: 4px; background: #fff9f3; transform: rotate(-2deg); }
+  .giftLetter img { height: min(28vh, 220px); width: auto; display: block; }
+}
