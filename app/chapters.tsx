@@ -70,7 +70,7 @@ export function Timeline({ b }: Props) {
         <svg viewBox="0 0 300 600" preserveAspectRatio="none" className="route">
           <path
             d="M150 0Q35 50 150 100T150 200T150 300T150 400T150 500T150 600"
-            stroke="#ad6764"
+            stroke="#d7c6ec"
             fill="none"
             strokeWidth="2"
             strokeDasharray="4 5"
@@ -408,7 +408,7 @@ export function Letters({ b, leaf }: Props & { leaf: number }) {
     <>
       <div className="letters">
         {b.letterTitles.slice(leaf * 6, leaf * 6 + 6).map((t, i) => (
-          <button key={t + i} onClick={() => set(i + leaf * 6)}>
+          <button key={t + i} aria-label={t} onClick={() => set(i + leaf * 6)}>
             <Envelope />
             {t}
           </button>

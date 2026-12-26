@@ -680,7 +680,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                     aria-hidden={index === 1 || undefined}
                     key={page + "-" + leaf}
                     className={
-                      "paper chapter " + (backward ? "rewind" : "forward")
+                      "paper chapter " + (backward ? "rewind" : "forward") + (ringPage ? " ringPage" : "")
                     }
                     data-leaf={leaf}
                   >
@@ -766,7 +766,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                         </div>
                       </div>
                       <div className="recto">
-                        <header className={"chapterHeading" + (marginPhoto ? " withPrint" : "")}>
+                        <header className={"chapterHeading" + (marginPhoto && !ringPage ? " withPrint" : "")}>
                           <div>
                             <small aria-live="polite">
                               Capitolul {roman[page]}
@@ -774,7 +774,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                             </small>
                             {page !== 9 && <h2>{dedicationPage ? "Tot ce n-am știut să îți spun" : ringPage ? "Inelul nostru de promisiune" : b.titles[page]}</h2>}
                           </div>
-                          {marginPhoto && (
+                          {marginPhoto && !ringPage && (
                             <button
                               className="marginPrint"
                               aria-label={"Mărește fotografia de la pagina " + pageNumber}
@@ -873,6 +873,9 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {ringPage && (
                           <div className="promisePage">
+                            <button className="ringPhoto" onClick={() => viewPhoto(illustration)} aria-label="Mărește fotografia cu inelul">
+                              <Photo value={illustration} alt="Inelul nostru de promisiune" />
+                            </button>
                             <p>Paula, când ți-am dat inelul, ți-am făcut o promisiune pe care vreau s-o țin toată viața. Peste ani, când o să te uiți la el, îmi doresc să-ți vină în minte toate clipele în care ai simțit că te poți baza pe mine.</p>
                             <p>O să te ascult și când o să-mi fie greu să aud ce ai de spus. Când o să greșesc, o să-mi cer iertare și o să fac ce ține de mine ca să îndrept lucrurile. Iar dacă într-o zi n-o să ai cuvinte pentru ce te doare, o să mă așez lângă tine și o să-ți țin mâna. Așa am de gând să-mi țin promisiunea.</p>
                             <p className="hand">Te iubesc, Paula.</p>
