@@ -854,9 +854,10 @@ export default function Story({ initial }: { initial: Session | null }) {
                             <button onClick={() => viewPhoto(illustration)} aria-label="Mărește fotografia cu Paula sub brad">
                               <Photo value={illustration} alt="Paula cu căciulă de Moș Crăciun, învelită în hârtie de cadou, lângă brad." />
                             </button>
-                            <p>Paula, uită-te puțin la tine. Ai căciula de Moș Crăciun pe cap, o fundă în mijloc și mâinile ascunse la spate. Nici dacă ai fi stat perfect nemișcată nu cred că ai fi trecut drept un cadou. Te-ar fi dat de gol zâmbetul.</p>
-                            <p>Mi-e dragă poza asta fiindcă recunosc în ea ceva de-al nostru. Ajunge o bucată de hârtie în dungi și o idee trăsnită ca, peste ani, să mă uit la o fotografie și să-mi fie dor să fiu acolo cu tine.</p>
-                            <p className="hand">Aș mai sta un pic lângă bradul ăla. Tu cu funda, eu cu tine.</p>
+                            <p>Paula, de fiecare dată când mă uit la poza asta, îmi vine să zâmbesc. Cu căciula de Moș Crăciun și funda aia, chiar arătai ca un cadou. Și sincer, nici nu cred că mi-aș fi dorit altul.</p>
+                            <p>Îmi sunt dragi momentele astea în care putem să fim noi înșine, să facem prostioare, să râdem și să ne bucurăm de lucruri simple împreună.</p>
+                            <p>Mi-ar plăcea să mai avem cât mai multe astfel de momente, de care să ne amintim peste ani cu același zâmbet.</p>
+                            <p><strong>Dacă ar fi să aleg din nou un cadou de sub brad, tot pe tine te-aș alege.</strong> ❤️</p>
                           </div>
                         )}
                         {page === 9 && (
