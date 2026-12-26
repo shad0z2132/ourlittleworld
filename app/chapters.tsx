@@ -186,6 +186,23 @@ export function Clock({ b, secret }: Props) {
     </>
   );
 }
+function Dony() {
+  return (
+    <svg className="kitty" aria-hidden="true" viewBox="0 0 210 184"
+      fill="#b5c78c" stroke="#512e3a" strokeWidth="4.3" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M37 134q-13 12-29 5l27-19M44 132q-12 30 3 31 16 1 23-25m39-3q-2 29 13 27 13-2 13-28" />
+      <path fill="#8a986e" d="M22 129c3-51 26-78 64-78s64 34 66 78q-66 37-130 0Z" />
+      <path fill="#bda577" d="m60 76 25-13 26 15-2 26-28 11-27-15Z" />
+      <path fill="none" stroke="#706852" strokeWidth="3" d="m60 76-16-5m10 29-20 11m47 4-5 24m33-35 22 17m-20-43 11-8" />
+      <path fill="#ead1a0" d="M21 127q63 24 129-2l3 10q-68 29-131 1Z" />
+      <path d="M126 124q14-14 17-44c1-21 17-33 34-28 19 5 26 20 24 33-2 16-14 24-32 25l-14 26q-17 10-29-12Z" />
+      <circle cx="179" cy="72" r="4" fill="#512e3a" stroke="none" />
+      <ellipse cx="169" cy="88" rx="8" ry="4" fill="#efa6aa" stroke="none" />
+      <path d="M181 89q7 5 14-1" fill="none" strokeWidth="2.8" />
+    </svg>
+  );
+}
+
 export function Family({ b, secret, purr }: Props & { purr: () => void }) {
   const [id, set] = useState(-1),
     c = b.cats[id];
@@ -210,7 +227,7 @@ export function Family({ b, secret, purr }: Props & { purr: () => void }) {
               set(i);
             }}
           >
-            {a.species === "turtle" ? <span aria-hidden>🐢</span> : <Kitty n={i} />}
+            {a.species === "turtle" ? <Dony /> : <Kitty n={i} />}
             {a.name}
           </button>
         ))}
@@ -230,7 +247,7 @@ export function Family({ b, secret, purr }: Props & { purr: () => void }) {
             }
             transition={{ duration: 1 }}
           >
-            {c.species === "turtle" ? <span aria-hidden>🐢</span> : <Kitty n={id} />}
+            {c.species === "turtle" ? <Dony /> : <Kitty n={id} />}
           </motion.div>
           <Photo value={c.photo} />
           <p>{c.personality}</p>

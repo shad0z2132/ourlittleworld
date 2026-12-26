@@ -2105,3 +2105,13 @@
 @media (prefers-reduced-motion: reduce) {
   .snowfall i { animation: none; }
 }
+
+.winter .recto .cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.winter .recto .cats button { min-width: 0; }
+@media (max-width: 600px) {
+  .winter .recto .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
