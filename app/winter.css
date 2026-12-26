@@ -1997,3 +1997,72 @@
     to { opacity: 1; }
   }
 }
+
+/* Midnight edition: paired portrait windows outside, a gallery spread inside. */
+.winter {
+  --leather: #242640; --edge: #161827; --paper: #fcf8f6;
+  --cranberry: #803954; --foil: #f2dbe1; --gold: #dacbd4;
+}
+.winter.day { --leather: #474562; --edge: #29283f; }
+.winter .tabletop { background: radial-gradient(ellipse at 50% 35%, #504059, #171c32 68%, #101522); }
+.winter.day .tabletop { background: radial-gradient(ellipse at 50% 30%, #fff0e6, #ccbace 75%); }
+.winter .binding {
+  background: linear-gradient(90deg,#121425 0%,#51506b 4%,#202039 6%,transparent 8%),
+    radial-gradient(ellipse at 65% 23%,#534358,transparent 58%),linear-gradient(155deg,var(--leather),#171e37 70%,#412e47);
+}
+.binding .tooling { border-radius: 48% 48% 3px 3px / 22% 22% 3px 3px; outline-offset: 3px; color: #d3bac9; }
+.binding .tooling:after { border: 0; }
+.binding .tooling svg { display: none; }
+.winter .binding .keepsake {
+  border-radius: 48% 48% 3px 3px / 38% 38% 3px 3px;
+  background: #e6d7dc; color: #35273b; padding: 1% 1% .6%;
+  box-shadow: 0 0 0 1px #a897aa,0 6px 16px #0e112366;
+}
+.binding .keepsake .print { border-radius: 50% 50% 0 0 / 41% 41% 0 0; outline: none; }
+.binding .keepsake .tape,.binding .keepsake .heartDecal { display: none; }
+.binding .keepsake.left > span:last-of-type,.binding .keepsake.right > span:last-of-type { padding: 0; }
+.winter .binding .hint button:first-child { background: #f6e2e7; color: #422638; border-radius: 24px; box-shadow: 0 4px 14px #100f265c; outline-color: #cab4c0; }
+@media (min-height: 501px), (orientation: portrait) {
+  .winter .binding .keepsake { top: 10%; left: 18%; width: 31%; rotate: -4deg; }
+  .winter .binding .right { top: 13%; left: auto; right: 12%; rotate: 4deg; }
+  .binding header { inset: 45% 4% auto 8%; }
+  .binding header .crest { display: none; }
+  .binding .edition { font-size: 2.45cqw; letter-spacing: .22em; }
+  .winter .binding h1 { font-size: 10.1cqw; line-height: 1.06; margin: 1cqw 0 2cqw; }
+  .winter .binding .invite { top: 62%; left: 41%; width: 22%; }
+  .winter .binding .hint { top: 79%; }
+}
+.winter .reader .paper.chapter {
+  background: var(--paper); color: #332c40;
+  border: 1px solid #d5c7d1;
+  box-shadow: 2px 3px #d8cdd5,4px 5px #f8f0ed,6px 7px #49425b,0 20px 60px #10122580;
+}
+.winter .chapter:before { border: 1px solid #bca7b537; outline: none; }
+.winter .chapter .recto { background: transparent; }
+.winter .chapterHeading { text-align: left; border-bottom: 1px solid #d7c8d2; margin-bottom: 1em; }
+.winter .chapterHeading small { color: #80546b; letter-spacing: .2em; }
+.winter .chapter h2 { color: #352940; text-wrap: balance; }
+.winter .chapter h2:after { display: none; }
+.winter .chapter .bookmarks button { background: #34334e; color: #f8e9ed; }
+.winter .chapter .bookmarks button[aria-current="true"] { background: #884862; }
+.winter .chapter .foot { border-top: 1px solid #d6c6d1; padding-top: 10px; }
+.winter .chapter .foot .primary { background: #34334e; color: #fff3f6; border-radius: 22px; }
+.winter .chapter .plaque { rotate: 0deg; }
+.winter .plate .portrait { border-radius: 46% 46% 2px 2px / 31% 31% 2px 2px; padding: 4px; background: #ece0e2; }
+.winter .plate .portrait img { border-radius: inherit; }
+.winter .plate .portrait .tape,.winter .plate .heartDecal { display: none; }
+@media (min-width: 941px) {
+  .winter .chapter .verso {
+    background: radial-gradient(ellipse at 50% 33%,#574559,#23263d 75%);
+    color: #efe1e7; box-shadow: inset -6px 0 12px #11142845;
+  }
+  .winter .plate :is(.caption,.folio,.crest) { color: #f0dae2; rotate: 0deg; }
+  .winter .chapter .recto { padding-inline: clamp(32px,4vw,70px); }
+}
+@media (max-width: 940px) {
+  .winter .reader .paper.chapter { border-radius: 16px; }
+  .winter .edgeProgress span { background: linear-gradient(90deg,#464364,#ac6584); }
+  .winter .chapterHeading { padding-bottom: .35rem; }
+  .winter .chapterHeading h2 { margin-bottom: .4rem; }
+  .winter .chapter .caption { color: #74455c; rotate: 0deg; }
+}
