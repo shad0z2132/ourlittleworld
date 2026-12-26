@@ -52,64 +52,12 @@ export function Starlight() {
   );
 }
 
-function Sprig() {
+function WinterHorizon() {
   return (
-    <svg viewBox="0 0 250 162" className="pine" id="bough" aria-hidden>
-      <defs>
-        <g id="fir">
-          <path d="M0 0H178" stroke="#75543c" strokeWidth="4" />
-          {Array.from({ length: 26 }, (_, i) => (
-            <g
-              key={i}
-              transform={`translate(${i * 6} 0) scale(${(32 - i * 0.71) / 26})`}
-            >
-              <path
-                d="M0 0Q15 -16 37 -23Q18 -8 0 2M0 0Q24 6 36 23Q12 11 0 1"
-                fill={["#2f694f", "#194435", "#477558", "#236149"][i % 4]}
-              />
-              <path
-                d="M0 0Q20 -5 39 -5M0 0Q24 7 32 14"
-                stroke={i % 3 ? "#558661" : "#94a46d"}
-                strokeWidth="1.7"
-              />
-            </g>
-          ))}
-        </g>
-      </defs>
-      <g transform="translate(-10 163)">
-        {[-5, -20, -36, -52, -68, -83].map((a, i) => (
-          <use
-            href="#fir"
-            key={a}
-            transform={`rotate(${a}) scale(${1.35 - i * 0.11})`}
-          />
-        ))}
-      </g>
-      {[
-        [52, 71],
-        [81, 114],
-        [145, 131],
-      ].map(([x, y]) => (
-        <g key={x} transform={`translate(${x} ${y})`}>
-          {[
-            [0, 0],
-            [12, -12],
-            [17, 5],
-          ].map(([x, y]) => (
-            <g key={x}>
-              <circle
-                cx={x}
-                cy={y}
-                r="9"
-                fill="#b41c3a"
-                stroke="#69182b"
-                strokeWidth="2"
-              />
-              <circle cx={x - 2} cy={y - 3} r="3" fill="#ffb483" />
-            </g>
-          ))}
-        </g>
-      ))}
+    <svg className="winterHorizon" aria-hidden="true" viewBox="0 0 1200 110" preserveAspectRatio="none">
+      <path fill="#9784bd" d="M0 29Q115 7 246 65T514 82Q650 55 819 74T1060 38Q1140 18 1200 24V110H0Z" />
+      <path fill="#d2c3e3" d="M0 53Q130 30 277 83T620 91Q745 72 884 82T1110 55Q1160 40 1200 42V110H0Z" />
+      <path fill="#eee7f6" d="M0 77Q94 55 205 79T465 102Q612 93 800 99T1060 81Q1160 55 1200 68V110H0Z" />
     </svg>
   );
 }
@@ -203,12 +151,9 @@ export function WinterTable({
           )}
         </div>
         <div className="winterLight" />
-        <Sprig />
-        <svg aria-hidden className="pine mirrored" viewBox="0 0 250 162">
-          <use href="#bough" />
-        </svg>
+        <WinterHorizon />
         <div className="snowfall" aria-hidden>
-          {Array.from({ length: 46 }, (_, i) => (
+          {Array.from({ length: 88 }, (_, i) => (
             <i
               key={i}
               style={{
@@ -219,7 +164,7 @@ export function WinterTable({
                 animationDelay: -i * 0.81 + "s",
               }}
             >
-              {i % 8 === 0 ? "♥" : ""}
+              {i % 6 === 0 ? "♥" : ""}
             </i>
           ))}
         </div>

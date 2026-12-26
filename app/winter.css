@@ -2084,3 +2084,24 @@
   .winter .binding .invite { top: 67%; width: 19%; left: 43%; }
   .winter .binding .hint { top: 81%; }
 }
+
+.winterHorizon {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(42px, 10vh, 105px);
+  pointer-events: none;
+}
+.snowfall i:not(:empty) {
+  color: #dec1fa;
+  text-shadow: 0 1px 5px #6c4186;
+  animation-name: driftingHeart;
+}
+@keyframes driftingHeart {
+  from { transform: translate(-8px,-105vh) rotate(-18deg); }
+  50% { transform: translate(22px,0) rotate(16deg); }
+  to { transform: translate(-12px,105vh) rotate(-12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall i { animation: none; }
+}
