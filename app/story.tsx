@@ -530,7 +530,8 @@ export default function Story({ initial }: { initial: Session | null }) {
                   key={id}
                   data-track={id}
                   loop={["music", "ambient", "fire"].includes(id)}
-                  preload="none"
+                  autoPlay={id === "music" && !mute}
+                  preload={id === "music" ? "auto" : "none"}
                   src={src(m[id])}
                 />
               ) : null,

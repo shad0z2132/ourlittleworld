@@ -2232,3 +2232,4 @@
 @media (max-width: 600px) {
   .heartRibbon { height: 32px; }
 }
+.loaderMusic { justify-self: center; min-height: 44px; padding: 0 1rem; color: #f3deed; border: 1px solid #b89ac8; border-radius: 2rem; background: #41324d; }

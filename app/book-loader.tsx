@@ -6,7 +6,7 @@ export const stages = [
   "E timpul să descoperi povestea noastră.",
 ];
 
-export default function BookLoader({ progress = 0 }: { progress?: number }) {
+export default function BookLoader({ progress = 0, startMusic }: { progress?: number; startMusic?: () => void }) {
   return (
     <div className="bookLoader">
       <div className="loaderBook" aria-hidden="true">
@@ -16,6 +16,7 @@ export default function BookLoader({ progress = 0 }: { progress?: number }) {
       <div className="loaderStatus">
         <progress aria-label="Deschiderea poveștii" max={100} value={progress} />
         <small>{stages[Math.floor(progress / 25)]}</small>
+        {startMusic && <button className="loaderMusic" onClick={startMusic}>♫ Pornește muzica</button>}
       </div>
     </div>
   );
