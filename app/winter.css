@@ -2212,3 +2212,10 @@
   to { transform: translate3d(-6px,calc(100vh + 3rem),0) rotate(85deg); }
 }
 @media (prefers-reduced-motion: reduce) { .pageSnow { display: none; } }
+
+.binding .coverDedication {
+  margin: 1cqw auto 0;
+  color: #ead9ed;
+  font: 500 clamp(13px, 3.65cqw, 21px)/1.15 var(--hand);
+  text-wrap: balance;
+}

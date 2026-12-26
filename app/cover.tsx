@@ -328,6 +328,7 @@ export function Cover({
             Gabriel <em>&</em> Paula
           </h1>
           <div className="since">Din {date}</div>
+          <p className="coverDedication">Ce nu știu mereu să-ți spun, ți-am scris aici.</p>
         </header>
         {["left", "right"].map((side, i) => (
           <button
