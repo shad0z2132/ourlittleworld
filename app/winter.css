@@ -2219,3 +2219,16 @@
   font: 500 clamp(13px, 3.65cqw, 21px)/1.15 var(--hand);
   text-wrap: balance;
 }
+
+.garland .strand i {
+  background: #fff3ff;
+  box-shadow: 0 0 4px 1px #f8e0ff, 0 0 12px 4px #c28bd2aa;
+}
+.garland .strand i:nth-of-type(3n) {
+  background: #fff5d4;
+  box-shadow: 0 0 4px 1px #ffe4ae, 0 0 13px 4px #f1c29599;
+}
+.garland .hanging::before { border-color: #cab7cd; }
+@media (max-width: 600px) {
+  .winterHorizon { width: 155%; left: -3%; height: clamp(52px, 8svh, 70px); }
+}
