@@ -209,7 +209,15 @@ export function Family({ b, secret, purr }: Props & { purr: () => void }) {
   return (
     <>
       <div className="family">
+        <div className="familyPrints">
         <Portrait value={b.media.room} n={2} />
+        {b.cats.filter(pet => pet.photo && (pet.name === "Kindred" || pet.species === "turtle")).map(pet => (
+          <figure key={pet.name}>
+            <Photo value={pet.photo} alt={pet.name} />
+            <figcaption>{pet.name}</figcaption>
+          </figure>
+        ))}
+        </div>
         <button aria-label="Fotografie ascunsă" onClick={() => secret(3)}>
           <Heart />
         </button>
