@@ -70,6 +70,7 @@ function populateAlbum(book: Session["book"], folder: "photos" | "local") {
   }
   Object.assign(book.media, {
     promiseRing: photo(41),
+    snapshot51: "photos/51.jpg",
     left: photo(42),
     right: photo(30),
     boy: photo(1),
@@ -97,10 +98,10 @@ function populateAlbum(book: Session["book"], folder: "photos" | "local") {
     }),
   );
   [
-    ["La microfon", "Un pui de somn chiar lângă microfon.", 5],
-    ["Pe cutie", "Un loc perfect, chiar pe cutia de carton.", 13],
+    ["Kindred", "Un pui de somn chiar lângă microfon.", 5],
+    ["Dino", "Un loc perfect, chiar pe cutia de carton.", 13],
     [
-      "La fereastră",
+      "Tomi",
       "Două priviri curioase la geam. Eu sunt în dreapta.",
       17,
     ],

@@ -200,17 +200,17 @@ export function Family({ b, secret, purr }: Props & { purr: () => void }) {
           <Flower />
         </button>
       </div>
-      <p className="hand">Atinge câte o lăbuță…</p>
+      <p className="hand">Alege pe cine vrei să cunoști…</p>
       <div className="cats">
         {b.cats.map((a, i) => (
           <button
             key={i}
             onClick={() => {
-              purr();
+              if (a.species !== "turtle") purr();
               set(i);
             }}
           >
-            <Kitty n={i} />
+            {a.species === "turtle" ? <span aria-hidden>🐢</span> : <Kitty n={i} />}
             {a.name}
           </button>
         ))}
@@ -230,7 +230,7 @@ export function Family({ b, secret, purr }: Props & { purr: () => void }) {
             }
             transition={{ duration: 1 }}
           >
-            <Kitty n={id} />
+            {c.species === "turtle" ? <span aria-hidden>🐢</span> : <Kitty n={id} />}
           </motion.div>
           <Photo value={c.photo} />
           <p>{c.personality}</p>

@@ -4,7 +4,7 @@
     "Băiatul și fata",
     "Cum a început povestea noastră",
     "Timpul petrecut alături de tine",
-    "Familia noastră cu lăbuțe",
+    "Familia noastră cu lăbuțe și carapace",
     "365 de motive pentru care te iubesc",
     "Pentru toate zilele în care ai nevoie de mine",
     "Lucruri pe care aș vrea să ți le spun mai des",
@@ -82,22 +82,29 @@
   ],
   "cats": [
     {
-      "name": "Pisica 1",
+      "name": "Kindred",
       "personality": "Portretul și povestea mea vor fi aici.",
       "habit": "",
       "photo": ""
     },
     {
-      "name": "Pisica 2",
+      "name": "Dino",
       "personality": "Portretul și povestea mea vor fi aici.",
       "habit": "",
       "photo": ""
     },
     {
-      "name": "Pisica 3",
+      "name": "Tomi",
       "personality": "Portretul și povestea mea vor fi aici.",
       "habit": "",
       "photo": ""
+    },
+    {
+      "name": "Dony",
+      "species": "turtle",
+      "photo": "photos/51.jpg",
+      "habit": "",
+      "personality": "Eu sunt Dony, țestoasa familiei. Aici m-ai prins cu lăbuțele din spate întinse la soare."
     }
   ],
   "secrets": [
