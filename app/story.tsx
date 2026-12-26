@@ -430,7 +430,7 @@ export default function Story({ initial }: { initial: Session | null }) {
     if (settling.current || touch.current?.target) return;
     const target = destination(direction);
     if (!target) {
-      if (direction < 0) go(-1);
+      if (direction < 0) go(-2);
       return;
     }
     const root = reader.current;
@@ -588,7 +588,22 @@ export default function Story({ initial }: { initial: Session | null }) {
             {mute ? <VolumeX /> : <Volume2 />}
           </button>
         </div>
-        {page < 0 ? (
+        {page === -2 ? (
+          <main className="insideCoverLetter">
+            <article aria-labelledby="inside-letter-title">
+              <h1 id="inside-letter-title" tabIndex={-1} ref={(node) => node?.focus({ preventScroll: true })}>De ce am creat această poveste</h1>
+              <p>Paula, mi-am dorit să creez ceva special pentru tine. Ceva care să nu își piardă frumusețea odată cu trecerea timpului.</p>
+              <p>Am vrut să adun într-un singur loc amintirile noastre, sentimentele mele și toate acele cuvinte pe care, de multe ori, nu am știut să ți le spun.</p>
+              <p>Mi-am dorit să ai ceva la care să te poți întoarce oricând. Atunci când îți este dor de mine, când ai o zi mai grea sau când pur și simplu vrei să îți amintești de momentele frumoase pe care le-am trăit împreună.</p>
+              <p>Poate că peste zece, douăzeci sau chiar cincizeci de ani vom deschide din nou această carte și vom zâmbi, amintindu-ne cât de tineri eram, cum gândeam, ce simțeam și câte visuri aveam.</p>
+              <p>Viața trece atât de repede, iar uneori uităm chiar și cele mai frumoase momente. De aceea, am vrut să păstrez aici o mică parte din noi, așa cum suntem astăzi.</p>
+              <p><strong>Am creat această poveste pentru ca, indiferent câți ani vor trece, o parte din iubirea noastră să rămână mereu aici.</strong></p>
+              <p><em>Pentru tine. Pentru noi. Pentru totdeauna.</em></p>
+              <p className="letterSignature">Cu toată dragostea,<br />Gabriel ❤️</p>
+              <button className="primary" onClick={() => go(0, 0, true)}>Începe povestea noastră</button>
+            </article>
+          </main>
+        ) : page < 0 ? (
           <Cover
             key="cover"
             join={() => join(true)}
@@ -599,7 +614,7 @@ export default function Story({ initial }: { initial: Session | null }) {
             }
             media={m || {}}
             album={(side) => viewPhoto(m?.[side] || "")}
-            open={() => go(0, 0, true)}
+            open={() => go(-2, 0, true)}
             secret={secret}
             resume={
               canResume

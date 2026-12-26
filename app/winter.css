@@ -2265,3 +2265,31 @@
 }
 .winter .scene8 .map button svg { flex: none; color: #e0b7f4; }
 .winter .scene8 .map button:is(:hover,:focus-visible) { background: #684f73; }
+
+.winter .insideCoverLetter {
+  position: relative;
+  z-index: 2;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: max(86px, calc(env(safe-area-inset-top) + 70px)) 16px max(80px, calc(env(safe-area-inset-bottom) + 60px));
+  box-sizing: border-box;
+}
+.insideCoverLetter article {
+  max-width: 39rem;
+  margin: auto;
+  padding: clamp(24px, 6vw, 58px);
+  background: #fcf5ee;
+  color: #382d42;
+  border-radius: 6px;
+  outline: 1px solid #d5bdcb;
+  outline-offset: -9px;
+  box-shadow: 0 12px 40px #20152a55;
+  font: 400 1.1rem/1.65 var(--body);
+}
+.insideCoverLetter h1 {
+  margin: 0 0 1.4rem;
+  font: 500 clamp(2rem, 6vw, 3rem)/1.1 var(--heading);
+}
+.insideCoverLetter p { margin: 0 0 1em; }
+.insideCoverLetter .letterSignature { color: #704566; font: 500 1.65rem/1.2 var(--hand); }
+.insideCoverLetter .primary { background: var(--violet-ink); color: white; }
