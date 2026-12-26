@@ -2023,14 +2023,30 @@
 .binding .keepsake.left > span:last-of-type,.binding .keepsake.right > span:last-of-type { padding: 0; }
 .winter .binding .hint button:first-child { background: #f6e2e7; color: #422638; border-radius: 24px; box-shadow: 0 4px 14px #100f265c; outline-color: #cab4c0; }
 @media (min-height: 501px), (orientation: portrait) {
-  .winter .binding .keepsake { top: 10%; left: 18%; width: 31%; rotate: -4deg; }
-  .winter .binding .right { top: 13%; left: auto; right: 12%; rotate: 4deg; }
-  .binding header { inset: 45% 4% auto 8%; }
+  .winter .binding {
+    display: grid;
+    grid-template-columns: 8% 1fr 4%;
+    grid-template-rows: 40% auto minmax(min-content, 1fr) auto 5%;
+  }
+  .winter .binding .keepsake { top: 6%; left: 18%; width: 30%; rotate: -4deg; }
+  .winter .binding .right { top: 8%; left: auto; right: 12%; rotate: 4deg; }
+  .binding header { position: relative; inset: auto; grid-area: 2 / 2; }
   .binding header .crest { display: none; }
   .binding .edition { font-size: 2.45cqw; letter-spacing: .22em; }
   .winter .binding h1 { font-size: 10.1cqw; line-height: 1.06; margin: 1cqw 0 2cqw; }
-  .winter .binding .invite { top: 62%; left: 41%; width: 22%; }
-  .winter .binding .hint { top: 79%; }
+  .winter .binding .invite {
+    position: relative;
+    inset: auto;
+    grid-area: 3 / 2;
+    place-self: center;
+    width: 20%;
+  }
+  .winter .binding .hint {
+    position: relative;
+    inset: auto;
+    grid-area: 4 / 2;
+    width: 100%;
+  }
 }
 .winter .reader .paper.chapter {
   background: var(--paper); color: #332c40;
@@ -2080,10 +2096,6 @@
 .winter .chapter .foot .primary, .winter .chapter .bookmarks button[aria-current="true"] { background: var(--violet-ink); }
 .winter .binding .loveAtlas { color: var(--lilac); fill: #ead9ff; }
 .winter .binding .hint button:first-child { background: #eadcf6; color: #422951; }
-@media (min-height: 501px), (orientation: portrait) {
-  .winter .binding .invite { top: 67%; width: 19%; left: 43%; }
-  .winter .binding .hint { top: 81%; }
-}
 
 .heartRibbon {
   position: absolute;
