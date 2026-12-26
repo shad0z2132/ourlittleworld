@@ -82,8 +82,8 @@ const pagePhotos: Record<number, string> = {
   10: "frame12",
   11: "frame13",
   12: "snapshot40",
-  13: "snapshot50",
-  14: "frame5",
+  13: "frame5",
+  14: "snapshot50",
 };
 const captions = [
   "Gabriel",
