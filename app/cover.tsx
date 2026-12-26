@@ -336,7 +336,7 @@ export function Cover({
                 </>
               )}
             </span>
-            <span>{i ? "noi doi ♡" : "umăr lângă umăr"}</span>
+            <span>{i ? "noi doi ♡" : "unul lângă celălalt"}</span>
             <Heart className="heartDecal" />
           </button>
         ))}
