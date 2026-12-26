@@ -2185,3 +2185,30 @@
 .loaderStatus progress::-webkit-progress-value { background: linear-gradient(90deg,#ae84c6,#f3dbe9); }
 .loaderStatus progress::-moz-progress-bar { background: #dec2ef; }
 @media (max-height: 500px) { .bookLoader { gap: .65rem; } .bookLoader .loaderBook { width: 48px; height: 62px; } }
+
+.snowCrystal, .pageSnow span {
+  color: #fffaff;
+  font-family: "Segoe UI Symbol", sans-serif;
+  text-shadow: 0 1px 2px #655781;
+}
+.pageSnow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+.pageSnow span {
+  position: absolute;
+  top: -2rem;
+  opacity: .64;
+  line-height: 1;
+  animation: pageSnowfall linear infinite;
+}
+@keyframes pageSnowfall {
+  from { transform: translate3d(-12px,0,0) rotate(-25deg); }
+  50% { transform: translate3d(12px,52vh,0) rotate(32deg); }
+  to { transform: translate3d(-6px,calc(100vh + 3rem),0) rotate(85deg); }
+}
+@media (prefers-reduced-motion: reduce) { .pageSnow { display: none; } }

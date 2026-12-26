@@ -159,15 +159,25 @@ export function WinterTable({
               style={{
                 left: ((i * 37) % 100) + "%",
                 top: ((i * 61) % 100) + "%",
-                width: (i % 4) + 2 + "px",
+                fontSize: i % 6 === 0 ? 17 : 10 + i % 9,
                 animationDuration: 10 + (i % 6) * 2 + "s",
                 animationDelay: -i * 0.81 + "s",
               }}
             >
-              {i % 6 === 0 ? "♥" : ""}
+              {i % 6 === 0 ? "♥" : <span className="snowCrystal">❄︎</span>}
             </i>
           ))}
         </div>
+      </div>
+      <div className="pageSnow" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => (
+          <span key={i} style={{
+            left: ((i * 37 + 3) % 98) + "%",
+            fontSize: 13 + i % 10,
+            animationDuration: 10 + i % 7 + "s",
+            animationDelay: -(i * 2.71) + "s",
+          }}>❄︎</span>
+        ))}
       </div>
       <Garland />
     </>
