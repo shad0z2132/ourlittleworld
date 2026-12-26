@@ -1,16 +1,25 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import Loading from "./loading";
+import BookLoader from "./book-loader";
 
 export default function BookEntrance({ children }: { children: ReactNode }) {
+  const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 2000);
-    return () => window.clearTimeout(timer);
+    const start = performance.now();
+    let frame: number;
+    function tick(now: number) {
+      const elapsed = now - start;
+      setProgress(Math.min(100, Math.floor(elapsed / 16)));
+      if (elapsed < 2000) frame = requestAnimationFrame(tick);
+      else setReady(true);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
   return (
     <>
-      {!ready && <Loading />}
+      {!ready && <BookLoader progress={progress} />}
       <div inert={!ready}>{children}</div>
     </>
   );
