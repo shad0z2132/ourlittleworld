@@ -291,6 +291,18 @@ export function Cover({
           ) open();
         }}
       >
+        <svg className="loveAtlas" viewBox="0 0 400 525" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor">
+            <ellipse cx="211" cy="266" rx="157" ry="105" transform="rotate(-27 211 266)" strokeDasharray="1 4" />
+            <path d="M37 337C50 226 175 161 289 176S398 270 319 331S116 423 63 374" opacity=".55" />
+            <path d="m51 156 12 -17 14 3 8 -13 10 5 1 11 -29 21Z M309 380l16 -12 12 6 9 -9 11 8 -3 10 -24 13Z" />
+          </g>
+          {[[51,156],[63,139],[85,129],[67,166],[325,368],[346,365],[330,396],[122,182],[308,163],[89,390],[360,214],[46,274]].map(([x,y], i) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              {i % 3 === 0 ? <path className="atlasGlint" style={{ animationDelay: `-${i}s` }} d="M0 -5Q.7 -1 4 0Q.7 1 0 5Q-.7 1 -4 0Q-.7 -1 0 -5Z" /> : <circle r="1.5" />}
+            </g>
+          ))}
+        </svg>
         <div className="tooling" aria-hidden>
           {[0, 1, 2, 3].map((i) => (
             <svg
