@@ -2085,11 +2085,11 @@
   .winter .binding .hint { top: 81%; }
 }
 
-.winterHorizon {
+.heartRibbon {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
-  height: clamp(42px, 10vh, 105px);
+  height: clamp(32px, 4vw, 55px);
   pointer-events: none;
 }
 .snowfall i:not(:empty) {
@@ -2230,5 +2230,5 @@
 }
 .garland .hanging::before { border-color: #cab7cd; }
 @media (max-width: 600px) {
-  .winterHorizon { width: 155%; left: -3%; height: clamp(52px, 8svh, 70px); }
+  .heartRibbon { height: 32px; }
 }

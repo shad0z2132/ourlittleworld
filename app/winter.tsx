@@ -52,29 +52,23 @@ export function Starlight() {
   );
 }
 
-function WinterHorizon() {
+function HeartRibbon() {
+  const edge = "M-20 19Q55 4 130 19T280 19T430 19T580 19T730 19T880 19T1030 19T1180 19T1330 19";
   return (
-    <svg className="winterHorizon" aria-hidden="true" viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <svg className="heartRibbon" aria-hidden="true" viewBox="0 0 1200 52" preserveAspectRatio="xMidYMax slice">
       <defs>
-        <linearGradient id="snowBank" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop stopColor="#faf4ff" /><stop offset="1" stopColor="#c9bbdc" />
+        <linearGradient id="ribbonSatin" x2="0" y2="100%">
+          <stop stopColor="#b99bd1" /><stop offset=".35" stopColor="#77548e" /><stop offset="1" stopColor="#392940" />
         </linearGradient>
-        <g id="horizonFir" fill="#65587d">
-          <path d="M0 -43l-8 15 4-1-9 13 6-2-12 15 16-2v7h6v-7l16 2-12-15 6 2-9-13 4 1Z" />
-          <path d="m0-41-6 12 6-3 5 3Z" fill="#e1d6ec" />
-        </g>
+        <pattern id="ribbonHearts" width="72" height="18" patternUnits="userSpaceOnUse">
+          <path d="M32 6c-3-6-10-2-7 3l7 6 7-6c3-5-4-9-7-3Z" fill="#eed8f0" />
+          <circle cx="65" cy="9" r="1.5" fill="#e1c49c" />
+        </pattern>
       </defs>
-      <path fill="#9784bd" d="M0 29Q115 7 246 65T514 82Q650 55 819 74T1060 38Q1140 18 1200 24V110H0Z" />
-      {[[26,48,.85],[55,52,1.15],[82,51,.7],[157,59,.55],[989,73,.64],[1086,54,.9],[1111,52,.65],[1162,51,1.06]].map(([x,y,scale]) => (
-        <use key={x} href="#horizonFir" transform={`translate(${x} ${y}) scale(${scale})`} />
-      ))}
-      <g transform="translate(99 34)" stroke="#51445e" strokeLinejoin="round">
-        <path fill="#78617e" d="M0 13 15 2l18 11v17H0Z" />
-        <path fill="#f3edfa" d="M-4 14 15-2l22 16-4 2L15 4 0 17Z" />
-        <path fill="#ffdda5" d="M6 17h7v7H6zm14 0h7v7h-7z" />
-      </g>
-      <path fill="#d2c3e3" d="M0 53Q130 30 277 83T620 91Q745 72 884 82T1110 55Q1160 40 1200 42V110H0Z" />
-      <path fill="url(#snowBank)" d="M0 77Q94 55 205 79T465 102Q612 93 800 99T1060 81Q1160 55 1200 68V110H0Z" />
+      <path d={edge + "V55H-20Z"} fill="url(#ribbonSatin)" />
+      <path d={edge} stroke="#efd6e9" strokeWidth="2" fill="none" />
+      <path d={edge} transform="translate(0 4)" stroke="#d3b3d5" strokeDasharray="3 5" fill="none" />
+      <rect y="36" width="1200" height="16" fill="url(#ribbonHearts)" />
     </svg>
   );
 }
@@ -170,7 +164,7 @@ export function WinterTable({
           )}
         </div>
         <div className="winterLight" />
-        <WinterHorizon />
+        <HeartRibbon />
         <div className="snowfall" aria-hidden>
           {Array.from({ length: 88 }, (_, i) => (
             <i
