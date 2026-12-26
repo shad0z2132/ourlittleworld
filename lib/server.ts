@@ -70,7 +70,7 @@ function populateAlbum(book: Session["book"], folder: "photos" | "local") {
   }
   Object.assign(book.media, {
     promiseRing: photo(41),
-    left: photo(23),
+    left: photo(42),
     right: photo(30),
     boy: photo(1),
     girl: photo(2),
