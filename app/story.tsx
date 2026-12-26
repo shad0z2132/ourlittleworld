@@ -115,7 +115,7 @@ export default function Story({ initial }: { initial: Session | null }) {
     [found, discover] = useState<number[]>([]),
     [egg, show] = useState(-1),
     [audio, panel] = useState(false),
-    [volume, level] = useState(0.45),
+    [volume, level] = useState(0.2),
     [mute, silence] = useState(false),
     [talk, talking] = useState(false),
     [wish, write] = useState(""),
