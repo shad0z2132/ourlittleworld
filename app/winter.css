@@ -2066,3 +2066,21 @@
   .winter .chapterHeading h2 { margin-bottom: .4rem; }
   .winter .chapter .caption { color: #74455c; rotate: 0deg; }
 }
+
+.winter { --violet-ink: #59416f; --lilac: #ceb6eb; --cranberry: #79446e; }
+.winter .hanging:not(.pendant) { color: #aa70d9; }
+.winter .hanging:not(.pendant) svg { stroke: #ead9ff; filter: drop-shadow(1px 3px 1px #573073); }
+.winter .snapshot svg { color: #a363c6; }
+.winter .controls, .winter .corner button, .winter .close {
+  background: #312843f2;
+  border-color: #bca3d58c;
+}
+.winter .controls button[aria-pressed="true"] { background: #644479; color: #fff3ff; }
+.winter .chapterHeading small, .winter .chapter h2:after { color: var(--violet-ink); }
+.winter .chapter .foot .primary, .winter .chapter .bookmarks button[aria-current="true"] { background: var(--violet-ink); }
+.winter .binding .loveAtlas { color: var(--lilac); fill: #ead9ff; }
+.winter .binding .hint button:first-child { background: #eadcf6; color: #422951; }
+@media (min-height: 501px), (orientation: portrait) {
+  .winter .binding .invite { top: 67%; width: 19%; left: 43%; }
+  .winter .binding .hint { top: 81%; }
+}
