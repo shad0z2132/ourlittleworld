@@ -128,10 +128,9 @@ export default function Story({ initial }: { initial: Session | null }) {
   const letter = [...letterLeaves(opening), ...extraPages.map(text => text.split("\n\n"))];
   function leavesIn(chapter: number) {
     if (chapter === 0) return 2;
-    if (chapter === 8) return m?.promiseRing ? 3 : 2;
     if (chapter === 5)
       return Math.max(1, Math.ceil((b?.letterTitles.length || 0) / 6));
-    if (chapter === 6) return letter.length;
+    if (chapter === 6) return letter.length + (m?.promiseRing ? 2 : 1);
     return 1;
   }
   const leafCount = leavesIn(page);
@@ -650,11 +649,11 @@ export default function Story({ initial }: { initial: Session | null }) {
                 const leafCount = leavesIn(page);
 
                 const pageNumber = chapterStarts[page] + leaf;
-                const ringPage = page === 8 && leaf === 1 && !!m.promiseRing;
-                const dedicationPage = page === 8 && leaf === leafCount - 1;
-                const pagePhoto = ringPage ? m.promiseRing : m[pagePhotos[pageNumber]];
+                const ringPage = page === 6 && leaf === letter.length && !!m.promiseRing;
+                const dedicationPage = page === 6 && leaf === leafCount - 1;
+                const pagePhoto = ringPage ? m.promiseRing : dedicationPage ? m.frame12 : m[pagePhotos[pageNumber]];
                 const illustration = pagePhoto || m[girl ? "girl" : frontPhotos[page]] || "";
-                const marginPhoto = !ringPage && page !== 0 && page !== 7 && page !== 9 && pagePhoto;
+                const marginPhoto = page !== 0 && page !== 7 && page !== 9 && pagePhoto;
                 return (
                   <article
                     inert={index === 1}
@@ -738,7 +737,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                                 <Heart className="heartDecal" />
                               </button>
                               <div className="caption">
-                                {ringPage ? "Promisiunea mea" : girl ? "Paula" : captions[page]}
+                                {dedicationPage ? "Umăr lângă umăr, chiar și în lift" : ringPage ? "Promisiunea mea" : girl ? "Paula" : captions[page]}
                               </div>
                             </>
                           )}
@@ -799,7 +798,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {page === 4 && <Garden s={s} />}
                         {page === 5 && <Letters b={b} secret={secret} leaf={leaf} />}
-                        {page === 6 && (
+                        {page === 6 && leaf < letter.length && (
                           <>
                             {letter[leaf].map((p, i) => (
                               <motion.p
@@ -815,7 +814,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                                 {p}
                               </motion.p>
                             ))}
-                            {leaf === leafCount - 1 && (
+                            {leaf === letter.length - 1 && (
                               <p className="sign">{b.text.salut}</p>
                             )}
                           </>
