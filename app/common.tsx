@@ -106,7 +106,7 @@ export function Upload({
             } else {
               onChange(await upload(f));
             }
-            set("Fișier pregătit. Salvează modificările.");
+            set("Fișierul este gata. Salvează modificările.");
           } catch {
             set(
               demo
@@ -128,7 +128,7 @@ export function Login() {
       action={async (f) => {
         set("O clipă…");
         if (await login(f)) location.reload();
-        else set("Acces indisponibil. Verifică datele și invitația.");
+        else set("Nu te-ai putut conecta. Verifică adresa de e-mail, parola și invitația.");
       }}
     >
       <h2>Doar pentru noi</h2>

@@ -181,7 +181,7 @@ export function Clock({ b, secret }: Props) {
           );
         })}
       </div>
-      {!d && <small>Data noastră rămâne de adăugat.</small>}
+      {!d && <small>Încă nu am ales data de început.</small>}
       <p>{b.text.timp}</p>
     </>
   );
@@ -355,7 +355,7 @@ export function Garden({ s }: { s: Session }) {
             }
           >
             <Like className="mx-auto" fill={liked ? "currentColor" : "none"} />
-            {liked ? "Scoate de la favorite" : "Păstrează la favorite"}
+            {liked ? "Scoate de la favorite" : "Adaugă la favorite"}
           </button>
         </Modal>
       )}

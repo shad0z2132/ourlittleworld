@@ -829,8 +829,8 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {ringPage && (
                           <div className="promisePage">
-                            <p>Paula, când ți-am dat inelul, ți-am făcut o promisiune pe care vreau s-o țin toată viața. Peste ani, când o să te uiți la el, îmi doresc să-ți vină în minte o mie de momente mici în care ai simțit că te poți baza pe mine.</p>
-                            <p>O să te ascult și când o să-mi fie greu să aud ce ai de spus. Când o să greșesc, o să-mi cer iertare și o să fac ceva ca să îndrept lucrurile. Iar dacă într-o zi n-o să ai cuvinte pentru ce te doare, o să mă așez lângă tine și o să-ți țin mâna. Așa am de gând să-mi țin promisiunea.</p>
+                            <p>Paula, când ți-am dat inelul, ți-am făcut o promisiune pe care vreau s-o țin toată viața. Peste ani, când o să te uiți la el, îmi doresc să-ți vină în minte toate clipele în care ai simțit că te poți baza pe mine.</p>
+                            <p>O să te ascult și când o să-mi fie greu să aud ce ai de spus. Când o să greșesc, o să-mi cer iertare și o să fac ce ține de mine ca să îndrept lucrurile. Iar dacă într-o zi n-o să ai cuvinte pentru ce te doare, o să mă așez lângă tine și o să-ți țin mâna. Așa am de gând să-mi țin promisiunea.</p>
                             <p className="hand">Te iubesc, Paula.</p>
                           </div>
                         )}

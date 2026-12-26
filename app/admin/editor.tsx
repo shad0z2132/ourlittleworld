@@ -338,7 +338,7 @@ export default function Editor({ initial }: { initial: Session }) {
           status("Încarcă în Fotografii → frame" + i);
         }}
       >
-        Adaugă un loc în galerie
+        Adaugă o fotografie în galerie
       </button>
       {!s.demo && (
         <details>
@@ -379,7 +379,7 @@ export default function Editor({ initial }: { initial: Session }) {
             .catch(() => status("Arhivă incompletă. Verifică fișierele."));
         }}
       >
-        Descarcă copia privată ZIP
+        Descarcă albumul ca arhivă ZIP
       </button>{" "}
       {!s.demo && <Exit />}
     </main>
