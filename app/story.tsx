@@ -752,7 +752,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                           <div className="firstPage">
                             {(girl ? b.text.paula : b.text.inceput).split("\n\n").map((paragraph, i, paragraphs) => (
                               <p key={i} className={i === 0 ? "drop" : undefined}>
-                                {!girl && i > 0 && i === paragraphs.length - 1 ? <strong>{paragraph}</strong> : paragraph}
+                                {i > 0 && i === paragraphs.length - 1 ? <strong>{paragraph}</strong> : paragraph}
                               </p>
                             ))}
                             <button
@@ -765,11 +765,6 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {page === 1 && (
                           <>
-                            <div className="text-left">
-                              {b.text.baiatulSiFata?.split("\n\n").map((paragraph, i, paragraphs) => (
-                                <p key={i}>{i === paragraphs.length - 1 ? <strong>{paragraph}</strong> : paragraph}</p>
-                              ))}
-                            </div>
                             <Timeline b={b} secret={secret} />
                             {photos.length > 0 && (
                               <button
