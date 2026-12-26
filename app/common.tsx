@@ -32,7 +32,7 @@ export function useSession(initial: Session | null) {
 export function src(v: string) {
   return !v
     ? ""
-    : /^local\/\d+\.jpg$/.test(v)
+    : /^(?:local|photos)\/\d+\.jpg$/.test(v)
       ? "/" + v
       : v.startsWith("data:")
         ? v
