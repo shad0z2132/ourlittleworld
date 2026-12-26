@@ -592,8 +592,8 @@ export default function Story({ initial }: { initial: Session | null }) {
           <main className="insideCoverLetter">
             <article aria-labelledby="inside-letter-title">
               <h1 id="inside-letter-title" tabIndex={-1} ref={(node) => node?.focus({ preventScroll: true })}>De ce am creat această poveste</h1>
-              <button className="letterHint" onClick={scrollPage} hidden={!moreBelow}>
-                Derulează în jos ca să citești mai departe
+              <button lang="en" className="letterHint" onClick={scrollPage} hidden={!moreBelow}>
+                Scroll down to keep reading
                 <ChevronDown size={18} aria-hidden />
               </button>
               <p>Paula, mi-am dorit să creez ceva special pentru tine. Ceva care să nu își piardă frumusețea odată cu trecerea timpului.</p>
