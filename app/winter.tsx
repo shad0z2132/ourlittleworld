@@ -1,5 +1,5 @@
 "use client";
-import { type CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { Heart, Star } from "lucide-react";
 import { Sky } from "./sky";
 import { Photo } from "./common";
@@ -265,6 +265,7 @@ export function HeartTree({
   lit: number[];
   setLit: (lit: number[]) => void;
 }) {
+  const evergreen = useId();
   const last = lit.at(-1),
     active = last === undefined ? null : surprises[last];
   const photo = active && media[active[0]];
@@ -272,14 +273,21 @@ export function HeartTree({
     <div className="treeGame">
       <div className={"heartTree" + (lit.length === 5 ? " complete" : "")}>
         <svg aria-hidden viewBox="0 0 300 308">
-          <path d="M136 245h28v50h-28z" fill="#774332" />
+          <defs>
+            <linearGradient id={evergreen} x2="1" y2="0.35">
+              <stop stopColor="#204f54" />
+              <stop offset=".48" stopColor="#478679" />
+              <stop offset="1" stopColor="#164044" />
+            </linearGradient>
+          </defs>
+          <path d="M136 245h28v50h-28z" fill="#966950" />
           <ellipse
             cx="150"
             cy="293"
             rx="122"
             ry="12"
-            fill="#d7bb8e"
-            opacity=".35"
+            fill="#efe4fc"
+            opacity=".25"
           />
           {[2, 1, 0].map((i) => (
             <g
@@ -288,13 +296,15 @@ export function HeartTree({
             >
               <path
                 d="M0 0Q-42 85-130 123L-86 129L-101 143Q-13 134 0 145Q42 132 105 145L86 129L130 123Q55 83 0 0"
-                fill={["#37765c", "#235849", "#153e36"][i]}
+                fill={`url(#${evergreen})`}
+                stroke="#8bbba4"
+                strokeWidth="1.2"
               />
               <path
                 d="M-98 116Q-30 85 0 12Q33 74 105 115M-110 126L-52 113L-61 126L-8 117L-17 127L19 123L72 130L62 116L108 127"
                 fill="none"
-                stroke="#91be94"
-                opacity=".38"
+                stroke="#bce3d3"
+                opacity=".33"
                 strokeWidth="3"
               />
               <path
@@ -315,8 +325,8 @@ export function HeartTree({
           ))}
           <path
             className="treeStar"
-            fill="#ffca54"
-            stroke="#b37c28"
+            fill="#ffe39d"
+            stroke="#fff4cc"
             strokeWidth="1.5"
             d="M150 2L158 18L176 20L162 34L166 51L150 42L134 51L138 33L125 20L142 18Z"
           />
@@ -360,6 +370,9 @@ export function HeartTree({
               ? "Crăciun fericit, Paula!"
               : lit.length + " din 5 inimioare aprinse"}
           </small>
+          <span className="treeProgress" aria-hidden>
+            {spots.map((_, i) => <i key={i} className={lit.includes(i) ? "lit" : ""} />)}
+          </span>
         </div>
       </div>
     </div>

@@ -712,15 +712,16 @@ export default function Story({ initial }: { initial: Session | null }) {
                     <div className="readingArea">
                       <div className="verso">
                         <div className="plate">
-                          <Crest />
+                          {page !== 9 && <Crest />}
                           {page === 9 ? (
                             <>
                               {heartTree}
                               <button
                                 className="toGreeting"
-                                onClick={() =>
-                                  document
-                                    .querySelector(".scene9 .recto")
+                                onClick={(event) =>
+                                  event.currentTarget
+                                    .closest(".readingArea")
+                                    ?.querySelector(".recto")
                                     ?.scrollIntoView({
                                       block: "start",
                                       behavior: reduced ? "instant" : "smooth",
@@ -761,7 +762,7 @@ export default function Story({ initial }: { initial: Session | null }) {
                               </div>
                             </>
                           )}
-                          <span className="folio">G & P</span>
+                          {page !== 9 && <span className="folio">G & P</span>}
                         </div>
                       </div>
                       <div className="recto">
@@ -913,11 +914,8 @@ export default function Story({ initial }: { initial: Session | null }) {
                         )}
                         {page === 9 && (
                           <>
-                            <button
-                              aria-label="Cadou"
-                              onClick={() => secret(6)}
-                            >
-                              <Portrait value={illustration} />
+                            <button className="greetingPhoto" aria-label="Cadou" onClick={() => secret(6)}>
+                              <Photo value={illustration} alt="Gabriel și Paula" />
                             </button>
                             <button
                               className="stars"
@@ -926,26 +924,13 @@ export default function Story({ initial }: { initial: Session | null }) {
                             >
                               <Spark />G & P<Spark />
                             </button>
-                            {[
-                              ...b.text.final.split("\n\n"),
-                              b.titles[9],
-                              b.text.iubire,
-                              b.text.semnatura,
-                            ].map((p, i) => (
-                              <motion.p
-                                key={i}
-                                className={i > 2 ? "sign" : ""}
-                                initial={reduced ? false : { opacity: 0 }}
-                                whileInView={{ opacity: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.7, delay: 0.13 * i }}
-                              >
-                                {p}
-                              </motion.p>
-                            ))}
-                            <Heart className="endheart" />
+                            <div className="greetingText">
+                              {b.text.final.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
+                              <p className="sign">{b.titles[9]}<br />{b.text.iubire}</p>
+                              <p className="sign">{b.text.semnatura}</p>
+                            </div>
                             <div className="row endLinks">
-                              {pages.includes(10) && <button onClick={nextPage}>Cadoul de sub brad <ArrowRight size={18} /></button>}
+                              {pages.includes(10) && <button className="primary" onClick={nextPage}>Cadoul de sub brad <ArrowRight size={18} /></button>}
                               <button onClick={backPage}>
                                 <ArrowLeft size={18} /> Înapoi
                               </button>
